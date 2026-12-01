@@ -1,6 +1,6 @@
 /* ==========================================================================
    JOB PORTAL CORE JAVASCRIPT (SHARED UTILITIES & HEADER LOGIC)
-   Tác giả: Trần Hữu Thành (Lead & Technical Architect — Nhóm 6 UTH)
+   Tác giả: Trần Hữu Thành (Lead & Technical Architect — Nhóm 5 UTH)
    Mục đích: Cung cấp tính năng Header, Mobile Menu & Toast dùng chung
    ========================================================================== */
 

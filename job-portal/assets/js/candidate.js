@@ -4,7 +4,7 @@
  * --------------------------------------------------------------------------
  * Thành viên đảm nhiệm: NGUYỄN PHÚ QUANG
  * Mã số sinh viên (MSSV): 036206029474
- * Nhóm 6 — Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức — UTH
+ * Nhóm 5 — Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức — UTH
  * Thiết kế chuẩn: Wireframe Mục 5.4 Phân Hệ Ứng Viên (QTTK.html)
  * 
  * TÍNH NĂNG CHÍNH:

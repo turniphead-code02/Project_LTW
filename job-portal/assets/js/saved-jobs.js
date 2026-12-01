@@ -2,7 +2,7 @@
  * ==========================================================================
  * MODULE: DANH SÁCH VIỆC LÀM ĐÃ LƯU (SAVED JOBS & BOOKMARKS MANAGEMENT)
  * --------------------------------------------------------------------------
- * Học phần: Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức — Nhóm 6 UTH
+ * Học phần: Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức — Nhóm 5 UTH
  * Sinh viên phụ trách: Nguyễn Phú Quang (MSSV: 036206029474)
  * Thiết kế chuẩn mực: Wireframe Phân Hệ Ứng Viên & Đồng bộ hệ thống JobPortal
  * 

@@ -1,6 +1,6 @@
 /* ==========================================================================
    HOMEPAGE INTERACTIVE JAVASCRIPT (TRANG CHỦ JOB PORTAL)
-   Tác giả: Trần Hữu Thành (Lead & Technical Architect — Nhóm 6 UTH)
+   Tác giả: Trần Hữu Thành (Lead & Technical Architect — Nhóm 5 UTH)
    Mục đích: Bộ đếm số liệu, Tìm kiếm nhanh, Lọc tabs & Lưu việc làm
    ========================================================================== */
 
