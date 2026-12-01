@@ -83,7 +83,7 @@ const DEFAULT_SYSTEM_SETTINGS = {
     site_name: 'JobPortal',
     admin_email: 'admin@jobportal.com',
     site_description: 'Nền tảng tuyển dụng đa ngành hàng đầu Việt Nam — kết nối ứng viên và doanh nghiệp uy tín.',
-    require_employer_approval: '0',
+    require_employer_approval: '1',
     require_job_approval: '1'
 };
 
@@ -147,7 +147,8 @@ router.post('/auth/register', async (req, res) => {
             password,
             phone = null,
             role = 'candidate',
-            company_name
+            company_name,
+            tax_code
         } = req.body;
 
         if (!full_name || !email || !password) {
@@ -166,6 +167,24 @@ router.post('/auth/register', async (req, res) => {
 
         const normalizedEmail = String(email).trim().toLowerCase();
         const safeRole = role === 'employer' ? 'employer' : 'candidate';
+        const cleanCompanyName = String(company_name || '').trim();
+        const cleanTaxCode = String(tax_code || '').trim();
+
+        if (safeRole === 'employer') {
+            if (cleanCompanyName.length < 2) {
+                return sendError(res, {
+                    code: 400,
+                    message: 'Vui lòng nhập tên doanh nghiệp (ít nhất 2 ký tự).'
+                });
+            }
+            if (!/^\d{10}(-\d{3})?$/.test(cleanTaxCode)) {
+                return sendError(res, {
+                    code: 400,
+                    message: 'Mã số thuế doanh nghiệp không hợp lệ (cần 10 chữ số hoặc dạng 10-3 chữ số).'
+                });
+            }
+        }
+
         let initialStatus = 'active';
         if (safeRole === 'employer') {
             try {
@@ -196,7 +215,7 @@ router.post('/auth/register', async (req, res) => {
         );
 
         if (safeRole === 'employer') {
-            const compName = String(company_name || full_name).trim();
+            const compName = cleanCompanyName;
 
             const slug =
                 compName
@@ -210,21 +229,26 @@ router.post('/auth/register', async (req, res) => {
 
             await conn.query(
                 `INSERT INTO companies
-                (user_id, company_name, slug)
-                VALUES (?, ?, ?)`,
-                [userResult.insertId, compName, slug]
+                (user_id, company_name, slug, tax_code)
+                VALUES (?, ?, ?, ?)`,
+                [userResult.insertId, compName, slug, cleanTaxCode]
             );
         }
 
         await conn.commit();
 
+        const requiresApproval = safeRole === 'employer' && initialStatus === 'locked';
         return sendSuccess(res, {
             code: 201,
-            message: 'Đăng ký tài khoản thành công.',
+            message: requiresApproval
+                ? 'Đăng ký thành công! Hồ sơ doanh nghiệp đang chờ Quản trị viên xác thực Mã số thuế để kích hoạt.'
+                : 'Đăng ký tài khoản thành công.',
             data: {
                 user_id: userResult.insertId,
                 email: normalizedEmail,
-                role: safeRole
+                role: safeRole,
+                status: initialStatus,
+                requires_approval: requiresApproval
             }
         });
 
@@ -302,7 +326,9 @@ router.post('/auth/login', async (req, res) => {
         if (user.status !== 'active') {
             return sendError(res, {
                 code: 403,
-                message: 'Tài khoản hiện không hoạt động hoặc đã bị khóa.'
+                message: user.role === 'employer'
+                    ? 'Tài khoản Nhà tuyển dụng đang chờ Quản trị viên xác thực Mã số thuế hoặc đã bị khóa.'
+                    : 'Tài khoản hiện không hoạt động hoặc đã bị khóa.'
             });
         }
 

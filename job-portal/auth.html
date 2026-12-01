@@ -108,6 +108,28 @@
                         </select>
                     </div>
 
+                    <div id="employerFieldsGroup" hidden>
+                        <div class="form-group">
+                            <label for="companyName">Tên doanh nghiệp</label>
+                            <input type="text" id="companyName"
+                                   placeholder="VD: Công Ty Cổ Phần Công Nghệ ABC"
+                                   autocomplete="organization">
+                            <small class="error-message"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taxCode">Mã số thuế doanh nghiệp</label>
+                            <input type="text" id="taxCode"
+                                   placeholder="10 chữ số (VD: 0303524225) hoặc 10-3 chữ số"
+                                   maxlength="14">
+                            <small class="error-message"></small>
+                        </div>
+
+                        <p style="font-size: 0.8rem; color: #475569; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; line-height: 1.5;">
+                            Tài khoản Nhà tuyển dụng sẽ được Quản trị viên đối chiếu Mã số thuế trước khi kích hoạt.
+                        </p>
+                    </div>
+
                     <div class="form-options" id="loginOptions">
                         <label class="remember-label">
                             <input type="checkbox" id="remember">

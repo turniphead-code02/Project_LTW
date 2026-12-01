@@ -35,6 +35,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const roleSelect =
         document.getElementById("roleSelect") ||
         document.getElementById("role");
+    const employerFieldsGroup = document.getElementById("employerFieldsGroup");
+    const companyNameInput = document.getElementById("companyName");
+    const taxCodeInput = document.getElementById("taxCode");
+
+    function syncEmployerFields() {
+        if (!employerFieldsGroup) return;
+        const show = isRegister && roleSelect && roleSelect.value === "employer";
+        employerFieldsGroup.hidden = !show;
+    }
+
+    if (roleSelect) {
+        roleSelect.addEventListener("change", syncEmployerFields);
+    }
 
     let isRegister = false;
     let resetPanel = null;
@@ -102,6 +115,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (roleGroup) roleGroup.hidden = !register;
         if (strengthGroup) strengthGroup.hidden = !register;
         if (loginOptions) loginOptions.hidden = register;
+        syncEmployerFields();
 
         if (loginTab) {
             loginTab.classList.toggle("active", !register);
@@ -719,16 +733,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 payload.role = roleSelect ? roleSelect.value : "candidate";
 
                 if (payload.role === "employer") {
-                    const companyName = prompt(
-                        "Vui lòng nhập tên công ty của bạn:"
-                    );
+                    const compName = companyNameInput ? companyNameInput.value.trim() : "";
+                    const taxVal = taxCodeInput ? taxCodeInput.value.trim() : "";
 
-                    if (!companyName || !companyName.trim()) {
-                        showMessage("Vui lòng nhập tên công ty.");
+                    if (compName.length < 2) {
+                        showError(companyNameInput, "Vui lòng nhập tên doanh nghiệp (ít nhất 2 ký tự).");
+                        companyNameInput?.focus();
                         return;
                     }
 
-                    payload.company_name = companyName.trim();
+                    if (!/^\d{10}(-\d{3})?$/.test(taxVal)) {
+                        showError(taxCodeInput, "Mã số thuế phải gồm 10 chữ số (hoặc dạng 10-3 chữ số, VD: 0303524225).");
+                        taxCodeInput?.focus();
+                        return;
+                    }
+
+                    payload.company_name = compName;
+                    payload.tax_code = taxVal;
                 }
             }
 
@@ -753,17 +774,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 // ĐĂNG KÝ THÀNH CÔNG
                 if (isRegister) {
+                    const needsApproval = Boolean(result.data && result.data.requires_approval);
                     showMessage(
                         result.message ||
-                        "Đăng ký thành công! Vui lòng đăng nhập.",
+                        (needsApproval
+                            ? "Đăng ký thành công! Hồ sơ doanh nghiệp đang chờ Quản trị viên xác thực Mã số thuế."
+                            : "Đăng ký thành công! Vui lòng đăng nhập."),
                         true
                     );
 
                     authForm.reset();
+                    syncEmployerFields();
 
                     setTimeout(() => {
                         setMode(false);
-                    }, 1200);
+                    }, needsApproval ? 3200 : 1200);
 
                     return;
                 }
