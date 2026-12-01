@@ -104,4 +104,53 @@ router.get('/overview', async (req, res) => {
   }
 });
 
+/**
+ * GET /api/v1/home/companies/:id
+ * Trả về hồ sơ chi tiết doanh nghiệp và danh sách việc làm đang mở tuyển của doanh nghiệp đó
+ */
+router.get('/companies/:id', async (req, res) => {
+  try {
+    const companyId = Number(req.params.id);
+    if (!Number.isInteger(companyId) || companyId <= 0) {
+      return sendError(res, { code: 400, message: 'Mã doanh nghiệp không hợp lệ.' });
+    }
+
+    const [rows] = await pool.query(
+      `SELECT c.company_id, c.company_name, c.slug, c.tax_code, c.logo_url,
+              c.website, c.address, c.description, c.created_at
+       FROM companies c
+       INNER JOIN users u ON u.user_id = c.user_id
+       WHERE c.company_id = ? AND u.status = 'active'
+       LIMIT 1`,
+      [companyId]
+    );
+
+    if (!rows.length) {
+      return sendError(res, { code: 404, message: 'Không tìm thấy hồ sơ doanh nghiệp.' });
+    }
+
+    const [jobs] = await pool.query(
+      `SELECT j.job_id, j.title, j.slug, j.salary_min, j.salary_max, j.currency,
+              j.employment_type, j.experience_level, j.deadline, j.created_at,
+              l.location_name, cat.category_name
+       FROM jobs j
+       INNER JOIN locations l ON j.location_id = l.location_id
+       INNER JOIN categories cat ON j.category_id = cat.category_id
+       WHERE j.company_id = ? AND j.status = 'approved' AND j.deadline >= CURDATE()
+       ORDER BY j.created_at DESC, j.job_id DESC`,
+      [companyId]
+    );
+
+    return sendSuccess(res, {
+      message: 'Tải hồ sơ doanh nghiệp thành công.',
+      data: {
+        company: rows[0],
+        jobs
+      }
+    });
+  } catch (err) {
+    return sendError(res, { code: 500, message: 'Lỗi tải hồ sơ doanh nghiệp: ' + err.message });
+  }
+});
+
 module.exports = router;

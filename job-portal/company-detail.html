@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ Sơ Doanh Nghiệp — JobPortal</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/images/brand-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./assets/css/variables.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <style>
+    .company-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 40px 0 48px;
+    }
+    .company-hero-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .company-hero-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--color-primary);
+    }
+    .company-hero-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .company-hero-info h1 {
+      font-family: var(--font-family-brand, var(--font-family-main));
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+    .company-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    .company-meta-line a {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+    .company-body {
+      padding: 36px 0 64px;
+    }
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: start;
+    }
+    .company-card {
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .company-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin: 0 0 14px;
+    }
+    .company-job-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--color-border-light);
+      flex-wrap: wrap;
+    }
+    .company-job-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .company-job-row h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .company-job-row h3 a { color: var(--color-dark); text-decoration: none; }
+    .company-job-row h3 a:hover { color: var(--color-primary); }
+    .company-job-meta {
+      font-size: 0.86rem;
+      color: var(--color-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+    .company-job-salary {
+      font-weight: 700;
+      color: #059669;
+    }
+    @media (max-width: 900px) {
+      .company-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="./index.html" class="header-brand" aria-label="Trang chủ JobPortal">
+        <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
+        <div class="brand-text">Job<span>Portal</span></div>
+      </a>
+      <nav class="header-nav" aria-label="Điều hướng chính">
+        <a href="./index.html" class="nav-link">Trang Chủ</a>
+        <a href="./jobs.html" class="nav-link">Tìm Việc Làm</a>
+        <a href="./candidate-dashboard.html" class="nav-link">Hồ Sơ &amp; Ứng Tuyển</a>
+        <a href="./index.html#employers" class="nav-link active">Doanh Nghiệp</a>
+      </nav>
+      <div class="header-actions">
+        <a href="./employer-dashboard.html" class="btn-employer-slug">Nhà Tuyển Dụng</a>
+        <a href="./auth.html?mode=login" class="btn btn-outline btn-sm">Đăng Nhập</a>
+        <a href="./auth.html?mode=register" class="btn btn-primary btn-sm">Đăng Ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="company-hero">
+      <div class="container">
+        <div style="margin-bottom: 16px;">
+          <a href="./jobs.html" style="color: #93c5fd; font-size: 0.875rem; text-decoration: none;">← Quay lại danh sách việc làm</a>
+        </div>
+        <div class="company-hero-card">
+          <div class="company-hero-logo" id="companyLogoBox">JP</div>
+          <div class="company-hero-info">
+            <h1 id="companyTitle">Đang tải thông tin doanh nghiệp...</h1>
+            <div class="company-meta-line" id="companyMetaLine"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="company-body">
+      <div class="container">
+        <div class="company-grid">
+          <div>
+            <article class="company-card">
+              <h2>Giới thiệu doanh nghiệp</h2>
+              <p id="companyDesc" style="color: var(--color-body); line-height: 1.7; margin: 0;">Đang tải...</p>
+            </article>
+
+            <article class="company-card">
+              <h2 id="companyJobsHeading">Vị trí đang tuyển dụng</h2>
+              <div id="companyJobsList"></div>
+            </article>
+          </div>
+
+          <aside class="company-card">
+            <h2>Thông tin liên hệ</h2>
+            <div id="companySidebarInfo" style="display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; color: var(--color-body);"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/js/api.js"></script>
+  <script src="./assets/js/account-nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function () {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const fmtSalary = (min, max, cur) => {
+        if (!min && !max) return 'Thỏa thuận';
+        const unit = cur === 'USD' ? 'USD' : 'Triệu';
+        const div = cur === 'USD' ? 1 : 1e6;
+        const a = min ? Math.round(min / div) : null;
+        const b = max ? Math.round(max / div) : null;
+        if (a && b) return `${a} - ${b} ${unit}`;
+        return a ? `Từ ${a} ${unit}` : `Đến ${b} ${unit}`;
+      };
+      const fmtType = (t) => ({ full_time: 'Toàn thời gian', part_time: 'Bán thời gian', internship: 'Thực tập', remote: 'Làm từ xa' }[t] || 'Toàn thời gian');
+
+      if (!id || !window.JobPortalAPI) {
+        document.getElementById('companyTitle').textContent = 'Không tìm thấy doanh nghiệp';
+        return;
+      }
+
+      try {
+        const res = await window.JobPortalAPI.get(`/home/companies/${encodeURIComponent(id)}`);
+        const { company, jobs } = res.data;
+        document.title = `${company.company_name} — JobPortal`;
+        document.getElementById('companyTitle').textContent = company.company_name;
+
+        const logoBox = document.getElementById('companyLogoBox');
+        const rawLogo = company.logo_url || '';
+        const logoUrl = rawLogo.startsWith('/assets/') ? `.${rawLogo}` : (rawLogo.startsWith('assets/') ? `./${rawLogo}` : rawLogo);
+        const initials = String(company.company_name || 'JP').slice(0, 2).toUpperCase();
+        if (logoUrl) {
+          logoBox.innerHTML = `<img src="${esc(logoUrl)}" alt="${esc(company.company_name)}" onerror="this.parentElement.textContent='${esc(initials)}'">`;
+        } else {
+          logoBox.textContent = initials;
+        }
+
+        const metaParts = [];
+        if (company.address) metaParts.push(`<span>${esc(company.address)}</span>`);
+        if (company.website) metaParts.push(`<a href="${esc(company.website)}" target="_blank" rel="noopener noreferrer">${esc(company.website)}</a>`);
+        metaParts.push(`<span>${jobs.length} vị trí đang tuyển</span>`);
+        document.getElementById('companyMetaLine').innerHTML = metaParts.join(' &bull; ');
+
+        document.getElementById('companyDesc').textContent =
+          company.description || 'Doanh nghiệp đang cập nhật thông tin giới thiệu chi tiết.';
+
+        document.getElementById('companySidebarInfo').innerHTML = `
+          <div><strong>Địa chỉ:</strong><br>${esc(company.address || 'Đang cập nhật')}</div>
+          <div><strong>Mã số thuế:</strong><br>${esc(company.tax_code || 'Đã xác thực')}</div>
+          <div><strong>Website:</strong><br>${company.website ? `<a href="${esc(company.website)}" target="_blank" rel="noopener noreferrer" style="color:var(--color-primary);">${esc(company.website)}</a>` : 'Đang cập nhật'}</div>
+        `;
+
+        document.getElementById('companyJobsHeading').textContent = `Vị trí đang tuyển dụng (${jobs.length})`;
+        const listEl = document.getElementById('companyJobsList');
+        if (!jobs.length) {
+          listEl.innerHTML = '<p style="color:var(--color-muted);margin:0;">Hiện doanh nghiệp chưa có vị trí nào đang mở tuyển.</p>';
+        } else {
+          listEl.innerHTML = jobs.map(j => `
+            <div class="company-job-row">
+              <div>
+                <h3><a href="./job-detail.html?id=${encodeURIComponent(j.job_id)}">${esc(j.title)}</a></h3>
+                <div class="company-job-meta">
+                  <span class="company-job-salary">${esc(fmtSalary(j.salary_min, j.salary_max, j.currency))}</span>
+                  <span>${esc(j.location_name || 'Toàn quốc')}</span>
+                  <span>${esc(fmtType(j.employment_type))}</span>
+                  <span>Hạn ${j.deadline ? new Date(j.deadline).toLocaleDateString('vi-VN') : 'Đang mở'}</span>
+                </div>
+              </div>
+              <a href="./job-detail.html?id=${encodeURIComponent(j.job_id)}" class="btn btn-outline btn-sm">Xem chi tiết</a>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        document.getElementById('companyTitle').textContent = 'Không thể tải thông tin doanh nghiệp';
+        document.getElementById('companyDesc').textContent = err.message || 'Vui lòng thử lại sau.';
+      }
+    });
+  </script>
+</body>
+</html>

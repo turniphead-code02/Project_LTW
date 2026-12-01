@@ -98,18 +98,7 @@
 }
 
 .brand-badge {
-  font-family: var(--font-family-brand, 'Outfit', sans-serif);
-  font-size: 0.62rem;
-  background: #ecfdf5;
-  color: #059669 !important;
-  border: 1px solid rgba(16, 185, 129, 0.28);
-  padding: 3px 7px;
-  border-radius: 6px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-left: 8px;
-  line-height: 1;
+  display: none;
 }
 
 /* Menu điều hướng chính */

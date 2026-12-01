@@ -389,29 +389,29 @@ document.addEventListener('DOMContentLoaded', function () {
             : `<span style="color:var(--color-primary);">${shortLogo}</span>`;
 
           const statusTag = catFilter === 'intern'
-            ? '<span class="badge" style="background:#dbeafe; color:#1e40af;"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Thực tập</span>'
-            : (idx < 3 ? '<span class="badge badge-urgent"><i class="fa-solid fa-fire" aria-hidden="true"></i> Tuyển gấp</span>' : '');
+            ? '<span class="badge" style="background:#dbeafe; color:#1e40af;">Thực tập</span>'
+            : (idx < 3 ? '<span class="badge badge-urgent">Tuyển gấp</span>' : '');
+          const companyUrl = `./company-detail.html?id=${encodeURIComponent(job.company_id)}`;
 
           return `
             <article class="job-card" data-category="${catFilter}">
               <div>
                 <div class="job-card-head">
-                  <div class="company-logo-box">${logoHtml}</div>
+                  <a href="${companyUrl}" class="company-logo-box" aria-label="${escapeHtml(job.company_name)}">${logoHtml}</a>
                   <div class="job-card-head-text">
                     <h3 class="job-card-title">
                       <a href="./job-detail.html?id=${job.job_id}">${escapeHtml(job.title)}</a>
                     </h3>
                     <p class="job-card-company">
-                      <span class="job-card-company-name">${escapeHtml(job.company_name)}</span>
-                      <i class="fa-solid fa-circle-check job-verified-icon" title="Doanh nghiệp đã xác thực" aria-hidden="true"></i>
+                      <a href="${companyUrl}" class="job-card-company-name" style="color:inherit;text-decoration:none;">${escapeHtml(job.company_name)}</a>
                     </p>
                   </div>
                   <button class="btn-bookmark${savedSet.has(String(job.job_id)) ? ' is-saved' : ''}" data-job-id="${job.job_id}" type="button" aria-label="${savedSet.has(String(job.job_id)) ? 'Bỏ lưu việc làm' : 'Lưu công việc này'}"><i class="${savedSet.has(String(job.job_id)) ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i></button>
                 </div>
 
                 <div class="job-card-highlights">
-                  <span class="meta-salary"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> ${escapeHtml(salaryText)}</span>
-                  <span class="meta-pill-loc"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHtml(job.location_name || 'TP. Hồ Chí Minh')}</span>
+                  <span class="meta-salary">${escapeHtml(salaryText)}</span>
+                  <span class="meta-pill-loc">${escapeHtml(job.location_name || 'TP. Hồ Chí Minh')}</span>
                   ${statusTag}
                 </div>
 
@@ -419,8 +419,8 @@ document.addEventListener('DOMContentLoaded', function () {
               </div>
 
               <div class="job-card-footer">
-                <span class="job-card-deadline"><i class="fa-regular fa-clock" aria-hidden="true"></i> ${escapeHtml(workLabel)} &bull; Hạn ${formatDeadline(job.deadline)}</span>
-                <a href="./job-detail.html?id=${job.job_id}" class="job-card-cta">Chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <span class="job-card-deadline">${escapeHtml(workLabel)} &bull; Hạn ${formatDeadline(job.deadline)}</span>
+                <a href="./job-detail.html?id=${job.job_id}" class="job-card-cta">Xem chi tiết</a>
               </div>
             </article>
           `;
@@ -437,7 +437,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ? `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(comp.company_name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" /><span style="display:none;">${shortLogo}</span>`
             : `<span>${shortLogo}</span>`;
           return `
-            <a href="./jobs.html?keyword=${encodeURIComponent(comp.company_name)}" class="employer-card">
+            <a href="./company-detail.html?id=${encodeURIComponent(comp.company_id)}" class="employer-card">
               <div class="employer-logo-img">${logoHtml}</div>
               <h4 class="employer-name">${escapeHtml(comp.company_name)}</h4>
               <span class="employer-openings">${Number(comp.open_positions) || 0} vị trí đang mở</span>

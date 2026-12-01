@@ -85,22 +85,6 @@
          2. HERO SECTION & TRẠM ĐỊNH GIÁ NĂNG LỰC (ASYMMETRIC RADAR SIGNATURE — QTTK 5.1)
          ----------------------------------------------------------------------- -->
     <section class="hero-section" aria-labelledby="heroTitle">
-      <!-- Băng truyền tín hiệu tuyển dụng thời gian thực (Live Recruitment Signal Stream) -->
-      <div class="hero-signal-bar">
-        <div class="container hero-signal-inner">
-          <div class="signal-badge">
-            <span class="pulse-dot"></span>
-            <span>LIVE RECRUITMENT</span>
-          </div>
-          <div id="liveSignalTicker" class="signal-ticker-text" aria-live="polite">
-            Tin tuyển dụng mới được cập nhật và kiểm duyệt mỗi ngày
-          </div>
-          <div class="signal-shortcut-tip">
-            <span>Nhấn</span> <kbd>/</kbd> <span>để tìm nhanh</span>
-          </div>
-        </div>
-      </div>
-
       <div class="container hero-content">
         <!-- Phần tiêu đề chính Hero Banner tối giản, trực diện -->
         <div class="hero-center-header">
@@ -270,9 +254,8 @@
       <div class="container">
         <div class="section-header-bar">
           <div>
-            <span class="section-kicker"><i class="fa-solid fa-terminal"></i> // SEC_01 // INDUSTRIES</span>
-            <h2 class="section-title">Danh Mục Ngành Nghề Trọng Điểm</h2>
-            <p class="section-desc">4 lĩnh vực đang có nhu cầu tuyển dụng nổi bật nhất — bấm xem thêm để mở rộng toàn bộ ngành nghề.</p>
+            <h2 class="section-title">Ngành nghề nổi bật</h2>
+            <p class="section-desc">Các nhóm ngành đang tuyển dụng nhiều nhất trên hệ thống.</p>
           </div>
           <a href="./jobs.html" class="btn btn-outline btn-sm">
             <span>Xem tất cả việc làm</span>
@@ -302,24 +285,23 @@
       <div class="container">
         <div class="section-header-bar" style="margin-bottom: 16px;">
           <div>
-            <span class="section-kicker"><i class="fa-solid fa-terminal"></i> // SEC_02 // OPPORTUNITIES</span>
-            <h2 class="section-title">Việc Làm Nổi Bật &amp; Tuyển Gấp</h2>
-            <p class="section-desc">Các vị trí tuyển dụng mới nhất đã qua kiểm duyệt từ các doanh nghiệp uy tín trên toàn quốc.</p>
+            <h2 class="section-title">Việc làm mới nhất</h2>
+            <p class="section-desc">Tin tuyển dụng đã qua kiểm duyệt từ các doanh nghiệp đang tuyển.</p>
           </div>
           <a href="./jobs.html" class="btn btn-outline btn-sm">
-            <span>Mở bộ lọc nâng cao</span>
+            <span>Bộ lọc nâng cao</span>
             <i class="fa-solid fa-sliders" aria-hidden="true"></i>
           </a>
         </div>
 
         <!-- Thanh lọc nhóm ngành nghề sạch gọn đặt tách biệt ngay trên lưới thẻ -->
         <div class="jobs-filter-tabs" role="tablist" aria-label="Lọc nhóm việc làm">
-          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">Tất Cả</button>
-          <button class="tab-btn" data-filter="business" role="tab" aria-selected="false">Kinh Doanh &amp; Marketing</button>
-          <button class="tab-btn" data-filter="ops" role="tab" aria-selected="false">Tài Chính / HR / Logistics</button>
-          <button class="tab-btn" data-filter="industry" role="tab" aria-selected="false">Xây Dựng / Y Tế / Giáo Dục / SX</button>
-          <button class="tab-btn" data-filter="it" role="tab" aria-selected="false">Công Nghệ IT</button>
-          <button class="tab-btn" data-filter="intern" role="tab" aria-selected="false">Thực Tập Sinh</button>
+          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
+          <button class="tab-btn" data-filter="business" role="tab" aria-selected="false">Kinh doanh &amp; Marketing</button>
+          <button class="tab-btn" data-filter="ops" role="tab" aria-selected="false">Tài chính / HR / Logistics</button>
+          <button class="tab-btn" data-filter="industry" role="tab" aria-selected="false">Xây dựng / Y tế / Giáo dục</button>
+          <button class="tab-btn" data-filter="it" role="tab" aria-selected="false">Công nghệ IT</button>
+          <button class="tab-btn" data-filter="intern" role="tab" aria-selected="false">Thực tập sinh</button>
         </div>
 
         <!-- Lưới thẻ việc làm chuẩn Enterprise (Nạp 100% từ Database qua API) -->
@@ -350,9 +332,8 @@
       <div class="container">
         <div class="section-header-bar">
           <div>
-            <span class="section-kicker"><i class="fa-solid fa-terminal"></i> // SEC_03 // PIPELINE &amp; SPECS</span>
-            <h2 class="section-title">Nền Tảng Ứng Tuyển Minh Bạch Cho Kỹ Sư Trẻ</h2>
-            <p class="section-desc">Tối ưu hóa trải nghiệm tìm việc và quản lý hồ sơ ứng tuyển dành cho sinh viên công nghệ.</p>
+            <h2 class="section-title">Quy trình ứng tuyển rõ ràng</h2>
+            <p class="section-desc">Hỗ trợ ứng viên nộp hồ sơ gọn gàng và nắm bắt phản hồi trực tiếp từ nhà tuyển dụng.</p>
           </div>
         </div>
 
@@ -360,27 +341,27 @@
           <!-- Tính năng 1: Bảo mật hồ sơ PDF -->
           <div class="feature-box">
             <div class="feature-icon-wrap" aria-hidden="true"><i class="fa-solid fa-file-shield"></i></div>
-            <h3 class="feature-title">Bảo Mật Hồ Sơ &amp; CV Ứng Viên</h3>
+            <h3 class="feature-title">Bảo mật hồ sơ &amp; kho CV</h3>
             <p class="feature-desc">
-              Hỗ trợ lưu trữ CV chuẩn định dạng PDF (tối đa 5MB). Hồ sơ cá nhân của ứng viên chỉ được chia sẻ trực tiếp cho bộ phận nhân sự của doanh nghiệp mà bạn ứng tuyển.
+              Lưu trữ CV định dạng PDF trong kho cá nhân. Tệp hồ sơ chỉ được chia sẻ cho doanh nghiệp mà bạn chủ động ứng tuyển.
             </p>
           </div>
 
           <!-- Tính năng 2: Theo dõi tiến trình 4 bước -->
           <div class="feature-box">
             <div class="feature-icon-wrap" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
-            <h3 class="feature-title">Cập Nhật Trạng Thái Hồ Sơ 4 Bước</h3>
+            <h3 class="feature-title">Theo dõi tiến độ 4 bước</h3>
             <p class="feature-desc">
-              Theo dõi trực tiếp tiến độ duyệt đơn tại bảng điều khiển cá nhân: <em>Đã nộp hồ sơ → Nhà tuyển dụng đã xem → Lịch phỏng vấn → Thông báo kết quả</em>.
+              Cập nhật trực tiếp trạng thái từng đơn đã nộp: <em>Đã nộp → Đã xem → Hẹn phỏng vấn → Kết quả</em>.
             </p>
           </div>
 
           <!-- Tính năng 3: Thông tin xác thực -->
           <div class="feature-box">
             <div class="feature-icon-wrap" aria-hidden="true"><i class="fa-solid fa-building-circle-check"></i></div>
-            <h3 class="feature-title">Doanh Nghiệp &amp; Mức Lương Xác Thực</h3>
+            <h3 class="feature-title">Doanh nghiệp xác thực MST</h3>
             <p class="feature-desc">
-              100% tin đăng được kiểm duyệt thông tin pháp nhân doanh nghiệp, mô tả công việc rõ ràng và công khai khung lương giúp sinh viên dễ dàng lựa chọn.
+              Tài khoản nhà tuyển dụng được đối chiếu Mã số thuế và tin tuyển dụng được kiểm duyệt nội dung trước khi hiển thị.
             </p>
           </div>
         </div>
@@ -394,12 +375,11 @@
       <div class="container">
         <div class="section-header-bar">
           <div>
-            <span class="section-kicker"><i class="fa-solid fa-terminal"></i> // SEC_04 // PARTNERS</span>
-            <h2 class="section-title">Doanh Nghiệp Tuyển Dụng Hàng Đầu</h2>
-            <p class="section-desc">Các tập đoàn và doanh nghiệp đa lĩnh vực đang tuyển dụng nhân sự trên hệ thống.</p>
+            <h2 class="section-title">Doanh nghiệp đang tuyển dụng</h2>
+            <p class="section-desc">Bấm vào từng doanh nghiệp để xem hồ sơ công ty và toàn bộ vị trí đang mở.</p>
           </div>
           <a href="./jobs.html" class="btn btn-outline btn-sm">
-            <span>Xem tất cả đối tác</span>
+            <span>Xem tất cả việc làm</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
@@ -419,18 +399,18 @@
       <div class="container">
         <div class="cta-banner">
           <div class="cta-banner-text">
-            <h2 class="cta-banner-title">Quý Doanh Nghiệp Đang Tìm Kiếm Nhân Sự Chất Lượng Cao?</h2>
+            <h2 class="cta-banner-title">Bạn là nhà tuyển dụng?</h2>
             <p class="cta-banner-desc">
-              Đăng tin tuyển dụng miễn phí đa ngành nghề, tiếp cận nguồn ứng viên từ Kinh doanh, Marketing, Tài chính, Nhân sự, Logistics đến Công nghệ thông tin.
+              Đăng tin tuyển dụng miễn phí, quản lý hồ sơ ứng viên tập trung và cập nhật lịch phỏng vấn trực tiếp trên một bảng điều khiển.
             </p>
           </div>
           <div class="cta-banner-actions">
             <a href="./employer-dashboard.html" class="btn btn-accent btn-lg">
-              <span>Đăng Tin Tuyển Dụng Ngay</span>
+              <span>Đăng tin tuyển dụng</span>
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
             <a href="./auth.html?mode=register&role=employer" class="btn btn-outline btn-lg" style="color:#ffffff; border-color:rgba(255,255,255,0.4);">
-              <span>Mở Tài Khoản Doanh Nghiệp</span>
+              <span>Mở tài khoản doanh nghiệp</span>
             </a>
           </div>
         </div>
@@ -553,7 +533,7 @@
             <div class="brand-text" style="color:#ffffff;">Job<span style="color:#60a5fa;">Portal</span></div>
           </div>
           <p style="font-size: var(--text-small); color: #94a3b8; line-height: 1.6; margin-bottom: var(--space-16);">
-            Hệ thống Cổng Thông Tin Việc Làm &amp; Tuyển Dụng Chuyên Ngành Công Nghệ Thông Tin — Dự án thực hành Lập trình Website (Nhóm 5).
+            Hệ thống Cổng Thông Tin Việc Làm &amp; Tuyển Dụng Đa Ngành Nghề — Dự án thực hành Lập trình Website (Nhóm 5).
           </p>
           <p style="font-size: var(--text-xs); color: #64748b;">
             <strong>Trưởng nhóm / Technical Lead:</strong> Trần Hữu Thành (MSSV: 044206000003)

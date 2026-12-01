@@ -285,36 +285,39 @@ document.addEventListener('DOMContentLoaded', () => {
       const logoMarkup = logoUrl
         ? `<img src="${logoUrl}" alt="${company}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"><span style="display:none;">${logoText}</span>`
         : `<span>${logoText}</span>`;
+      const companyUrl = `./company-detail.html?id=${encodeURIComponent(job.company_id || '')}`;
       return `
         <article class="job-listing-item" data-id="${escapeHtml(id)}">
           <div class="job-item-header">
             <div class="job-item-main">
-              <div class="company-logo-box" aria-hidden="true">${logoMarkup}</div>
+              <a href="${companyUrl}" class="company-logo-box" aria-label="${company}">${logoMarkup}</a>
               <div style="min-width:0;">
                 <h3 class="job-item-title"><a href="${detailUrl}">${title}</a></h3>
                 <div class="job-item-company">
-                  <strong>${company}</strong>
-                  <i class="fa-solid fa-circle-check" style="color:var(--color-primary);font-size:0.8rem;" title="Doanh nghiệp đã xác thực" aria-hidden="true"></i>
+                  <a href="${companyUrl}" style="color:inherit;text-decoration:none;font-weight:600;">${company}</a>
                   ${categoryName ? `<span class="job-item-cat-pill">${categoryName}</span>` : ''}
                 </div>
               </div>
             </div>
-            <div class="job-item-salary"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> ${escapeHtml(formatSalary(job))}</div>
+            <div class="job-item-salary">${escapeHtml(formatSalary(job))}</div>
           </div>
           <p class="job-item-desc">${description}</p>
-          <div class="job-item-meta-row">
-            <div class="job-item-meta-item"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${escapeHtml(job.location_name || 'Chưa cập nhật')}</span></div>
-            <div class="job-item-meta-item"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>${escapeHtml(labelExperience(job.experience_level))}</span></div>
-            <div class="job-item-meta-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><span>${escapeHtml(labelEmployment(job.employment_type))}</span></div>
+          <div class="job-item-meta-row" style="gap: 8px; color: var(--color-muted); font-size: 0.86rem;">
+            <span>${escapeHtml(job.location_name || 'Toàn quốc')}</span>
+            <span>&bull;</span>
+            <span>${escapeHtml(labelExperience(job.experience_level))}</span>
+            <span>&bull;</span>
+            <span>${escapeHtml(labelEmployment(job.employment_type))}</span>
           </div>
           ${visibleSkills.length ? `<div class="job-item-tags">${visibleSkills.map((skill) => `<span class="badge badge-tech">${escapeHtml(skill)}</span>`).join('')}${skills.length > 4 ? `<span class="badge badge-tech">+${skills.length - 4}</span>` : ''}</div>` : ''}
           <div class="job-item-footer">
-            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> Hạn nộp: <strong>${escapeHtml(deadline)}</strong></span>
+            <span>Hạn nộp: <strong>${escapeHtml(deadline)}</strong></span>
             <div style="display:flex;align-items:center;gap:10px;">
               ${hideBookmarks ? '' : `<button type="button" class="btn-bookmark-job${saved ? ' is-saved' : ''}" data-id="${escapeHtml(id)}" title="${saved ? 'Bỏ lưu tin tuyển dụng' : 'Lưu tin tuyển dụng này'}" aria-label="${saved ? 'Bỏ lưu tin tuyển dụng' : 'Lưu tin tuyển dụng'}">
                 <i class="${saved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
               </button>`}
-              <a href="${detailUrl}" class="job-item-action-link"><span>${hideBookmarks ? 'Xem chi tiết' : 'Xem chi tiết'}</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              <button type="button" class="btn btn-outline btn-sm btn-quick-preview" data-id="${escapeHtml(id)}">Xem nhanh</button>
+              <a href="${detailUrl}" class="job-item-action-link"><span>Chi tiết</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </article>`;
@@ -323,6 +326,70 @@ document.addEventListener('DOMContentLoaded', () => {
     jobsList.querySelectorAll('.btn-bookmark-job').forEach((button) => {
       button.addEventListener('click', () => toggleBookmark(button.dataset.id));
     });
+    jobsList.querySelectorAll('.btn-quick-preview').forEach((button) => {
+      button.addEventListener('click', () => openQuickPreview(button.dataset.id));
+    });
+  }
+
+  const quickDrawer = document.getElementById('jobQuickDrawer');
+  const quickBackdrop = document.getElementById('jobQuickBackdrop');
+  const quickTitle = document.getElementById('quickDrawerTitle');
+  const quickCompany = document.getElementById('quickDrawerCompany');
+  const quickBody = document.getElementById('quickDrawerBody');
+  const quickDetailLink = document.getElementById('quickDrawerDetailLink');
+
+  function closeQuickPreview() {
+    if (!quickDrawer) return;
+    quickDrawer.classList.remove('is-open');
+    quickDrawer.hidden = true;
+    quickBackdrop?.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('btnCloseQuickDrawer')?.addEventListener('click', closeQuickPreview);
+  quickBackdrop?.addEventListener('click', closeQuickPreview);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && quickDrawer && !quickDrawer.hidden) closeQuickPreview();
+  });
+
+  async function openQuickPreview(jobId) {
+    if (!quickDrawer || !window.JobPortalAPI) return;
+    quickDrawer.hidden = false;
+    requestAnimationFrame(() => quickDrawer.classList.add('is-open'));
+    quickBackdrop?.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    if (quickTitle) quickTitle.textContent = 'Đang tải...';
+    if (quickCompany) quickCompany.textContent = '';
+    if (quickBody) quickBody.innerHTML = '<p style="color:var(--color-muted);">Đang tải chi tiết công việc...</p>';
+    if (quickDetailLink) quickDetailLink.href = `./job-detail.html?id=${encodeURIComponent(jobId)}`;
+
+    try {
+      const res = await window.JobPortalAPI.get(`/job-detail/${encodeURIComponent(jobId)}`);
+      const d = res.data;
+      if (quickTitle) quickTitle.textContent = d.title || 'Chi tiết công việc';
+      if (quickCompany) {
+        const compHref = `./company-detail.html?id=${encodeURIComponent(d.company_id || '')}`;
+        quickCompany.innerHTML = `<a href="${compHref}" style="color:var(--color-primary);font-weight:600;text-decoration:none;">${escapeHtml(d.company_name || '')}</a> &bull; ${escapeHtml(d.location_name || 'Toàn quốc')}`;
+      }
+      if (quickBody) {
+        const sal = formatSalary(d);
+        quickBody.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:8px 16px;padding:12px 14px;background:var(--color-bg-page);border-radius:10px;border:1px solid var(--color-border);margin-bottom:18px;font-size:0.88rem;">
+            <strong style="color:#059669;">${escapeHtml(sal)}</strong>
+            <span>&bull; ${escapeHtml(labelExperience(d.experience_level))}</span>
+            <span>&bull; ${escapeHtml(labelEmployment(d.employment_type))}</span>
+          </div>
+          <h3 style="font-size:0.95rem;margin:0 0 8px;color:var(--color-dark);">Mô tả công việc</h3>
+          <p style="font-size:0.9rem;line-height:1.65;color:var(--color-body);white-space:pre-line;margin:0 0 16px;">${escapeHtml(d.description || 'Đang cập nhật.')}</p>
+          <h3 style="font-size:0.95rem;margin:0 0 8px;color:var(--color-dark);">Yêu cầu ứng viên</h3>
+          <p style="font-size:0.9rem;line-height:1.65;color:var(--color-body);white-space:pre-line;margin:0 0 16px;">${escapeHtml(d.requirements || 'Trao đổi khi phỏng vấn.')}</p>
+          <h3 style="font-size:0.95rem;margin:0 0 8px;color:var(--color-dark);">Quyền lợi</h3>
+          <p style="font-size:0.9rem;line-height:1.65;color:var(--color-body);white-space:pre-line;margin:0;">${escapeHtml(d.benefits || 'Theo chính sách công ty.')}</p>
+        `;
+      }
+    } catch (err) {
+      if (quickBody) quickBody.innerHTML = `<p style="color:var(--color-danger);">${escapeHtml(err.message || 'Không tải được chi tiết công việc.')}</p>`;
+    }
   }
 
   function renderPagination() {

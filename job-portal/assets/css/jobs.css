@@ -922,3 +922,59 @@
     display: none;
   }
 }
+
+
+/* Ngăn kéo Xem nhanh JD (Quick Preview Drawer kiểu ITViec) */
+.job-quick-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  background: rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.job-quick-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.job-quick-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2500;
+  width: min(560px, 94vw);
+  background: #ffffff;
+  box-shadow: -12px 0 40px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.job-quick-drawer[hidden] {
+  display: none;
+}
+.job-quick-drawer.is-open {
+  transform: translateX(0);
+}
+.job-quick-head {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.job-quick-body {
+  padding: 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+.job-quick-foot {
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  gap: 10px;
+  background: #f8fafc;
+}

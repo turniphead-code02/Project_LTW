@@ -288,6 +288,24 @@
   <!-- Lớp phủ mờ Backdrop cho Sidebar Drawer trên Mobile (< 1024px) -->
   <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
+  <!-- Ngăn kéo Xem nhanh JD (Quick Preview Drawer kiểu ITViec) -->
+  <div class="job-quick-backdrop" id="jobQuickBackdrop" aria-hidden="true"></div>
+  <aside class="job-quick-drawer" id="jobQuickDrawer" role="dialog" aria-modal="true" aria-labelledby="quickDrawerTitle" hidden>
+    <div class="job-quick-head">
+      <div style="min-width:0;">
+        <h2 id="quickDrawerTitle" style="font-size:1.15rem;font-weight:800;margin:0 0 4px;color:var(--color-dark);">Đang tải...</h2>
+        <div id="quickDrawerCompany" style="font-size:0.88rem;color:var(--color-muted);"></div>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCloseQuickDrawer" aria-label="Đóng xem nhanh">&times;</button>
+    </div>
+    <div class="job-quick-body" id="quickDrawerBody">
+      <p style="color:var(--color-muted);">Đang tải thông tin công việc...</p>
+    </div>
+    <div class="job-quick-foot">
+      <a href="./job-detail.html" id="quickDrawerDetailLink" class="btn btn-primary" style="flex:1;justify-content:center;">Xem chi tiết &amp; Ứng tuyển</a>
+    </div>
+  </aside>
+
   <!-- =========================================================================
        <<< KẾT THÚC PHẠM VI CODE DO NGUYỄN LÊ GIA HÂN (083306010188
       ) ĐẢM NHIỆM <<<
@@ -306,7 +324,7 @@
             <div class="brand-text" style="color:#ffffff;">Job<span style="color:#60a5fa;">Portal</span></div>
           </div>
           <p style="font-size: var(--text-small); color: #94a3b8; line-height: 1.6; margin-bottom: var(--space-16);">
-            Hệ thống Cổng Thông Tin Việc Làm &amp; Tuyển Dụng Chuyên Ngành Công Nghệ Thông Tin — Dự án thực hành Lập trình Website (Nhóm 5).
+            Hệ thống Cổng Thông Tin Việc Làm &amp; Tuyển Dụng Đa Ngành Nghề — Dự án thực hành Lập trình Website (Nhóm 5).
           </p>
           <p style="font-size: var(--text-xs); color: #64748b; line-height: 1.6;">
             <strong>Module Tra Cứu &amp; Lọc Việc Làm:</strong> Nguyễn Lê Gia Hân (MSSV: 083306010188)<br />
