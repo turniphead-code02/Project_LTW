@@ -8,25 +8,25 @@
    -------------------------------------------------------------------------- */
 .hero-section {
   position: relative;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.96) 100%),
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.97) 100%),
               url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
   color: var(--color-surface);
-  padding: 0 0 56px;
+  padding: 0 0 64px;
   border-bottom: 1px solid #1e293b;
 }
 
-/* Lưới tọa độ kỹ thuật vi điểm trên nền Hero (Architectural Tech Grid Signature) */
+/* Lưới tọa độ kỹ thuật tinh tế trên nền Hero */
 .hero-section::before {
   content: '';
   position: absolute;
   inset: 0;
   background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 28px 28px, 112px 112px, 112px 112px;
+    radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px, 128px 128px, 128px 128px;
   pointer-events: none;
-  opacity: 0.75;
+  opacity: 0.45;
 }
 
 /* Băng truyền tín hiệu tuyển dụng thời gian thực */
@@ -97,13 +97,13 @@
 .hero-content {
   position: relative;
   z-index: 4;
-  padding-top: 40px;
+  padding-top: 52px;
 }
 
 /* Bố cục tiêu đề Hero căn giữa thoáng gọn */
 .hero-center-header {
-  max-width: 860px;
-  margin: 0 auto 32px;
+  max-width: 780px;
+  margin: 0 auto 36px;
   text-align: center;
 }
 
@@ -121,20 +121,25 @@
 }
 
 .hero-title {
-  font-size: 2.35rem;
+  font-family: var(--font-family-brand, var(--font-family-main));
+  font-size: clamp(2.1rem, 4vw, 3rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.15;
   color: var(--color-surface);
-  margin-bottom: var(--space-14);
-  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+  letter-spacing: -0.03em;
+}
+
+.hero-title span {
+  color: #34d399;
 }
 
 .hero-subtitle {
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   color: #cbd5e1;
-  line-height: var(--leading-body);
-  max-width: 720px;
-  margin: 0 auto var(--space-20);
+  line-height: 1.65;
+  max-width: 600px;
+  margin: 0 auto 24px;
 }
 
 .hero-trust-pills {
@@ -147,18 +152,20 @@
 .trust-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
   color: #e2e8f0;
-  background: rgba(30, 41, 59, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.24);
-  padding: 6px 12px;
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  padding: 7px 14px;
+  border-radius: 999px;
 }
 
 .trust-pill i {
   color: #34d399;
+  font-size: 0.85rem;
 }
 
 /* Instant Command Search Palette Dropdown */

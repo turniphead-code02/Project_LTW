@@ -460,10 +460,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const signalTickerEl = document.getElementById('liveSignalTicker');
   if (signalTickerEl) {
     const signals = [
-      '[LIVE] Hệ thống đồng bộ trực tiếp việc làm đa ngành: IT, Marketing, Tài chính - Kế toán, Kinh doanh & Logistics',
-      '[LIVE] Tìm kiếm thông minh theo chuyên ngành, tỉnh/thành phố, kỹ năng chuyên môn và khung lương minh bạch',
-      '[LIVE] Quy trình ứng tuyển minh bạch 4 bước: Đã nộp → Đã xem → Phỏng vấn → Kết quả',
-      '[LIVE] Doanh nghiệp đa lĩnh vực đăng tin miễn phí với quy chuẩn kiểm duyệt pháp nhân rõ ràng'
+      'Tin tuyển dụng mới được cập nhật và kiểm duyệt mỗi ngày',
+      'Lọc nhanh việc làm theo khu vực, ngành nghề và mức lương mong muốn',
+      'Nộp CV trực tiếp từ kho hồ sơ và theo dõi phản hồi theo từng bước',
+      'Kết nối trực tiếp với nhà tuyển dụng — không qua trung gian'
     ];
     let signalIdx = 0;
     setInterval(() => {
