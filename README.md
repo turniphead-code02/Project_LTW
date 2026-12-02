@@ -1,4 +1,4 @@
-# Cổng Thông Tin Việc Làm & Tuyển Dụng Trực Tuyến (Job Portal) — Nhóm 6 UTH
+# Cổng Thông Tin Việc Làm & Tuyển Dụng Trực Tuyến (Job Portal) — Nhóm 5 UTH
 
 Đồ án học phần **Lập trình Website (Web Programming)** — Khoa Công Nghệ Thông Tin, Trường Đại học Giao thông vận tải TP.HCM (UTH).  
 **Giảng viên hướng dẫn:** ThS. Trần Thịnh Mạnh Đức

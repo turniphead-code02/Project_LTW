@@ -6,6 +6,7 @@
     { "source": "/index.html", "destination": "/job-portal/index.html" },
     { "source": "/jobs.html", "destination": "/job-portal/jobs.html" },
     { "source": "/job-detail.html", "destination": "/job-portal/job-detail.html" },
+    { "source": "/company-detail.html", "destination": "/job-portal/company-detail.html" },
     { "source": "/auth.html", "destination": "/job-portal/auth.html" },
     { "source": "/candidate-dashboard.html", "destination": "/job-portal/candidate-dashboard.html" },
     { "source": "/my-applications.html", "destination": "/job-portal/my-applications.html" },
