@@ -395,7 +395,7 @@ function renderOverviewWidgets() {
                 <div class="breakdown-row">
                     <div class="breakdown-top">
                         <span>${escapeHTML(r.label)}</span>
-                        <span>${r.count} tin (${pct}%)</span>
+                        <span>${r.count} tin</span>
                     </div>
                     <div class="breakdown-track">
                         <div class="breakdown-fill" style="width: ${pct}%; background: ${r.color};"></div>
