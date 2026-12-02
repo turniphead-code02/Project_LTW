@@ -1,9 +1,7 @@
 /**
- * ============================================================================
  * TỰ ĐỘNG KHỞI TẠO & NẠP DỮ LIỆU MẪU CHO CLOUD MYSQL (TIDB CLOUD / MYSQL 8)
  * - Chạy thủ công: npm run init-db
  * - Tự động chạy khi Server khởi động nếu CSDL đích chưa có bảng `users`
- * ============================================================================
  */
 
 const fs = require('fs');

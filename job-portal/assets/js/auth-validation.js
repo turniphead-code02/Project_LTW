@@ -1,8 +1,5 @@
 
-/* =========================================
-   JOBPORTAL - AUTH VALIDATION & API CONNECT
-   Module 5 - Đăng nhập, đăng ký và quên mật khẩu OTP
-========================================= */
+/* JOBPORTAL - AUTH VALIDATION & API CONNECT — Module 5 - Đăng nhập, đăng ký và quên mật khẩu OTP */
 
 document.addEventListener("DOMContentLoaded", function () {
     const API = window.JobPortalAPI;
@@ -52,9 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
     let isRegister = false;
     let resetPanel = null;
 
-    // =========================================
     // KIỂM TRA API
-    // =========================================
 
     function checkAPI() {
         if (!API || typeof API.post !== "function") {
@@ -68,9 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return true;
     }
 
-    // =========================================
     // THÔNG BÁO
-    // =========================================
 
     function showMessage(message, success = false) {
         if (!formMessage) return;
@@ -94,16 +87,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         input.classList.add("invalid");
 
-        const error = input.parentElement
-            ? input.parentElement.querySelector(".error-message")
+        const container = input.closest(".form-group") || input.parentElement;
+        const error = container
+            ? container.querySelector(".error-message")
             : null;
 
         if (error) error.textContent = message;
     }
 
-    // =========================================
     // CHUYỂN GIAO DIỆN ĐĂNG NHẬP / ĐĂNG KÝ
-    // =========================================
 
     function setMode(register) {
         isRegister = register;
@@ -159,17 +151,13 @@ document.addEventListener("DOMContentLoaded", function () {
         clearErrors();
     }
 
-    // =========================================
     // KIỂM TRA EMAIL
-    // =========================================
 
     function isValidEmail(value) {
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     }
 
-    // =========================================
     // KIỂM TRA ĐỘ MẠNH MẬT KHẨU
-    // =========================================
 
     function checkPasswordStrength(value) {
         let score = 0;
@@ -212,9 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================
     // KIỂM TRA FORM ĐĂNG NHẬP / ĐĂNG KÝ
-    // =========================================
 
     function validateForm() {
         clearErrors();
@@ -257,9 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return valid;
     }
 
-    // =========================================
     // GIAO DIỆN QUÊN MẬT KHẨU
-    // =========================================
 
     function createResetPanel() {
         if (resetPanel) return resetPanel;
@@ -630,9 +614,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return resetPanel;
     }
 
-    // =========================================
     // MỞ / ĐÓNG GIAO DIỆN QUÊN MẬT KHẨU
-    // =========================================
 
     function openResetPanel() {
         if (isRegister) {
@@ -688,9 +670,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================
     // CHUYỂN TAB
-    // =========================================
 
     if (loginTab) {
         loginTab.addEventListener("click", () => setMode(false));
@@ -706,9 +686,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================
     // ĐĂNG NHẬP / ĐĂNG KÝ
-    // =========================================
 
     if (authForm) {
         authForm.addEventListener("submit", async function (event) {
@@ -852,9 +830,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // =========================================
     // KHỞI TẠO
-    // =========================================
 
     const params = new URLSearchParams(window.location.search);
     setMode(params.get("mode") === "register");

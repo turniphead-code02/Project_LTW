@@ -1,11 +1,8 @@
 /**
- * ============================================================================
  * MODULE 4: KHÔNG GIAN NHÀ TUYỂN DỤNG & QUẢN LÝ TIN ĐĂNG
  * Thành viên phụ trách: ĐINH DUY DIỄN (MSSV: 051206000952)
- * Nhánh Git: dinh_dien
  * Bảng CSDL sử dụng: companies, jobs, applications, users, categories, locations
  * Giao diện kết nối: employer-dashboard.html, post-job.html, candidate-management.html
-  * ============================================================================
  */
 
 const express = require('express');

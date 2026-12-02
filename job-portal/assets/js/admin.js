@@ -1,7 +1,4 @@
-/* =========================================
-   JOBPORTAL - ADMIN CONSOLE v2.0
-   Đồng bộ Shared API Client & Modals chuyên nghiệp
-========================================= */
+/* JOBPORTAL - ADMIN CONSOLE v2.0 — Đồng bộ Shared API Client & Modals chuyên nghiệp */
 
 const API = window.JobPortalAPI;
 
@@ -44,9 +41,7 @@ const SECTION_META = {
     }
 };
 
-/* =========================================
-   1. TOAST & HÀM HỖ TRỢ
-========================================= */
+/* 1. TOAST & HÀM HỖ TRỢ */
 
 function showToast(message, type = "success") {
     let container = document.getElementById("admin-toast-container");
@@ -170,9 +165,7 @@ function getStatusBadge(status) {
     return `<span class="status-badge status-${escapeHTML(status)}">${escapeHTML(labels[status] || status)}</span>`;
 }
 
-/* =========================================
-   2. KIỂM TRA PHIÊN & HYDRATE PROFILE
-========================================= */
+/* 2. KIỂM TRA PHIÊN & HYDRATE PROFILE */
 
 function checkAdminSession() {
     const token = localStorage.getItem("jobportal_access_token");
@@ -230,9 +223,7 @@ function handleApiError(error) {
     showToast(error?.message || "Đã xảy ra lỗi khi xử lý yêu cầu.", "error");
 }
 
-/* =========================================
-   3. QUẢN LÝ MODAL (KHÔNG DÙNG ALERT/CONFIRM/PROMPT)
-========================================= */
+/* 3. QUẢN LÝ MODAL (KHÔNG DÙNG ALERT/CONFIRM/PROMPT) */
 
 function openModal(id) {
     const el = document.getElementById(id);
@@ -264,9 +255,7 @@ function openConfirmDialog({ title, message, okLabel = "Xác nhận", danger = t
     openModal("confirm-modal");
 }
 
-/* =========================================
-   4. TẢI DỮ LIỆU TỔNG QUAN TỪ DATABASE
-========================================= */
+/* 4. TẢI DỮ LIỆU TỔNG QUAN TỪ DATABASE */
 
 async function fetchAdminOverview(showRefreshToast = false) {
     try {
@@ -351,9 +340,7 @@ async function fetchAdminOverview(showRefreshToast = false) {
     }
 }
 
-/* =========================================
-   5. THỐNG KÊ & BIỂU ĐỒ TỔNG QUAN
-========================================= */
+/* 5. THỐNG KÊ & BIỂU ĐỒ TỔNG QUAN */
 
 function getStaleJobsCount() {
     return state.jobs.filter(j => j.isExpired || j.ageDays >= 30).length;
@@ -475,9 +462,7 @@ function renderOverviewWidgets() {
     }
 }
 
-/* =========================================
-   6. HIỂN THỊ DOANH NGHIỆP & ỨNG VIÊN
-========================================= */
+/* 6. HIỂN THỊ DOANH NGHIỆP & ỨNG VIÊN */
 
 function renderEmployers() {
     const tbody = document.getElementById("employer-table-body");
@@ -579,9 +564,7 @@ function renderCandidates() {
     `).join("");
 }
 
-/* =========================================
-   7. HIỂN THỊ TIN TUYỂN DỤNG & XÓA TIN CŨ
-========================================= */
+/* 7. HIỂN THỊ TIN TUYỂN DỤNG & XÓA TIN CŨ */
 
 function matchesAgeFilter(job, ageFilter) {
     if (ageFilter === "expired") return job.isExpired;
@@ -710,9 +693,7 @@ function openJobDetailModal(jobId) {
     openModal("job-detail-modal");
 }
 
-/* =========================================
-   8. DỌN DẸP TIN ĐĂNG LÂU NGÀY / QUÁ HẠN
-========================================= */
+/* 8. DỌN DẸP TIN ĐĂNG LÂU NGÀY / QUÁ HẠN */
 
 function getMatchingCleanupJobs() {
     const mode = document.getElementById("cleanup-mode")?.value || "expired";
@@ -757,9 +738,7 @@ function updateCleanupPreview() {
     `;
 }
 
-/* =========================================
-   9. NGÀNH NGHỀ & CÀI ĐẶT HỆ THỐNG
-========================================= */
+/* 9. NGÀNH NGHỀ & CÀI ĐẶT HỆ THỐNG */
 
 function renderCategories() {
     const tbody = document.getElementById("category-table-body");
@@ -804,9 +783,7 @@ function applySettingsToUI() {
     if (infoSysNameEl && s.site_name) infoSysNameEl.textContent = s.site_name;
 }
 
-/* =========================================
-   10. THỰC THI API THAO TÁC QUẢN TRỊ
-========================================= */
+/* 10. THỰC THI API THAO TÁC QUẢN TRỊ */
 
 async function updateJobStatus(jobId, status, rejectReason = null) {
     try {
@@ -841,9 +818,7 @@ async function toggleUserStatus(userId, nextStatus) {
     }
 }
 
-/* =========================================
-   11. CHUYỂN TAB & KHỞI TẠO
-========================================= */
+/* 11. CHUYỂN TAB & KHỞI TẠO */
 
 function switchSection(sectionId) {
     const target = document.getElementById(sectionId);

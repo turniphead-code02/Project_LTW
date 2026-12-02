@@ -4,16 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chi Tiết Việc Làm &amp; Ứng Tuyển — JobPortal</title>
-  <meta name="description" content="Chi tiết tin tuyển dụng và cửa sổ nộp hồ sơ CV trực tuyến. Thiết kế theo tiêu chuẩn Wireframe 5.3 Bố cục 70/30 & Sticky Box trong QTTK.html - Hồ Trúc Gia Hân (MSSV: 056306004131)." />
+  <meta name="description" content="Xem chi tiết bản mô tả công việc (JD), mức lương, quyền lợi và nộp hồ sơ CV trực tuyến trên JobPortal." />
 
-  <!-- Preconnect Google Fonts để tối ưu tốc độ tải trang -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Vector Icons (FontAwesome 6 — QTTK Rule #4) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- Nạp tệp Stylesheet nền tảng & linh kiện theo kiến trúc module -->
   <link rel="stylesheet" href="./assets/css/variables.css" />
   <link rel="stylesheet" href="./assets/css/base.css" />
   <link rel="stylesheet" href="./assets/css/components.css" />
@@ -22,35 +19,17 @@
 </head>
 <body>
 
-  <!-- =========================================================================
-       THÔNG TIN PHÂN CÔNG ĐỒ ÁN (MODULE 2 - TASK ASSIGNMENT)
-       -------------------------------------------------------------------------
-       Thành viên đảm nhiệm: HỒ TRÚC GIA HÂN
-       Mã số sinh viên (MSSV): 056306004131
-       Nhánh Git quản lý: ho_han
-       Đơn vị: Nhóm 5 — Khoa Công Nghệ Thông Tin — Trường ĐH Giao Thông Vận Tải TP.HCM (UTH)
-       Học phần: Lập trình Website (Web Programming) — GVHD: ThS. Trần Thịnh Mạnh Đức
-       
-       PHẠM VI ĐẢM NHIỆM TRONG DỰ ÁN:
-       - Tệp HTML: job-detail.html (Toàn bộ phân hệ Chi tiết JD & Modal từ dòng 60 đến 430)
-       - Tệp CSS: assets/css/job-detail.css (100% mã nguồn định kiểu trang chi tiết việc làm)
-       - Tệp JS: assets/js/job-detail.js (100% logic nạp JD động, kéo thả CV & nộp hồ sơ)
-       - Quy chuẩn thiết kế: Wireframe 5.3 (Bố cục bất đối xứng Asymmetric 70/30 & Sticky Box)
-         và Modal Window kéo thả CV chuẩn PDF theo QTTK.html
-       ========================================================================= -->
+  <!-- MODULE 2 — HỒ TRÚC GIA HÂN (MSSV: 056306004131) — Nhóm 5 UTH -->
 
-  <!-- =========================================================================
-       1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER NAVBAR — DÙNG CHUNG TOÀN HỆ THỐNG)
-       ========================================================================= -->
+  <!-- Header -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <!-- Cụm Logo thương hiệu -->
+
       <a href="./index.html" class="header-brand" aria-label="Trang chủ JobPortal">
         <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
         <div class="brand-text">Job<span>Portal</span><span class="brand-badge">CAREER HUB</span></div>
       </a>
 
-      <!-- Menu điều hướng chính -->
       <nav class="header-nav" role="navigation" aria-label="Điều hướng chính">
         <a href="./index.html" class="nav-link">Trang Chủ</a>
         <a href="./jobs.html" class="nav-link active">Tìm Việc Làm</a>
@@ -58,7 +37,6 @@
         <a href="./index.html#employers" class="nav-link">Doanh Nghiệp</a>
       </nav>
 
-      <!-- Cụm nút hành động bên phải -->
       <div class="header-actions">
         <a href="./employer-dashboard.html" class="btn-employer-slug" title="Dành cho nhà tuyển dụng đăng tin">
           <i class="fa-regular fa-building" aria-hidden="true"></i>
@@ -67,7 +45,6 @@
         <a href="./auth.html?mode=login" class="btn btn-outline btn-sm">Đăng Nhập</a>
         <a href="./auth.html?mode=register" class="btn btn-accent btn-sm">Đăng Ký</a>
 
-        <!-- Nút mở Menu trên Mobile -->
         <button class="mobile-toggle-btn" type="button" aria-expanded="false" aria-label="Mở menu điều hướng">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -75,10 +52,7 @@
     </div>
   </header>
 
-  <!-- =========================================================================
-       >>> BẮT ĐẦU PHẠM VI CODE DO HỒ TRÚC GIA HÂN (056306004131) ĐẢM NHIỆM >>>
-       2. THANH BREADCRUMB DẪN HƯỚNG (BREADCRUMBS STRIP)
-       ========================================================================= -->
+  <!-- Search header -->
   <div class="job-detail-header">
     <div class="container">
       <nav class="job-breadcrumbs" aria-label="Đường dẫn trang">
@@ -91,19 +65,14 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       3. BỐ CỤC CHÍNH 2 CỘT 70/30 (ASYMMETRIC 2.3FR : 1FR — WIREFRAME 5.3)
-       ========================================================================= -->
+  <!-- Job detail layout -->
   <main id="mainContent" class="main-content" role="main">
     <div class="container">
       <div class="job-detail-layout">
 
-        <!-- -------------------------------------------------------------------
-             CỘT TRÁI (~70%): NỘI DUNG CHI TIẾT BẢN MÔ TẢ CÔNG VIỆC (JD)
-             ------------------------------------------------------------------- -->
+        <!-- Job description column -->
         <div class="job-detail-main">
 
-          <!-- Khối Header vị trí tuyển dụng -->
           <article class="job-header-card">
             <div class="job-header-top">
               <div class="job-header-logo" id="jobLogoBox" aria-hidden="true">
@@ -116,13 +85,12 @@
                   <strong>Đang tải tên doanh nghiệp...</strong>
                 </div>
                 <div class="job-header-meta-pills" id="jobMetaPills">
-                  <!-- Render động pills thông số -->
+
                 </div>
               </div>
             </div>
           </article>
 
-          <!-- 1. Mô Tả Công Việc (Job Description) -->
           <section class="jd-section-card" aria-labelledby="headingJD">
             <h2 class="jd-section-title" id="headingJD">
               <span class="jd-section-title-icon" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
@@ -130,12 +98,11 @@
             </h2>
             <div class="jd-content-body">
               <ul class="jd-list" id="jdDescriptionList">
-                <!-- Nội dung mô tả sẽ được nạp qua JavaScript -->
+
               </ul>
             </div>
           </section>
 
-          <!-- 2. Yêu Cầu Ứng Viên (Requirements) -->
           <section class="jd-section-card" aria-labelledby="headingReq">
             <h2 class="jd-section-title" id="headingReq">
               <span class="jd-section-title-icon" aria-hidden="true"><i class="fa-solid fa-list-check"></i></span>
@@ -143,31 +110,28 @@
             </h2>
             <div class="jd-content-body">
               <ul class="jd-list" id="jdRequirementsList">
-                <!-- Yêu cầu sẽ được nạp qua JavaScript -->
+
               </ul>
 
-              <!-- Khối thẻ công nghệ liên quan -->
               <div style="margin-top: var(--space-20); border-top: 1px solid var(--color-border-light); padding-top: var(--space-16);">
                 <strong style="font-size: var(--text-small); color: var(--color-dark);">Công nghệ &amp; Kỹ năng trọng tâm:</strong>
                 <div class="jd-tags-wrap" id="jdTagsContainer">
-                  <!-- Tags -->
+
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- 3. Quyền Lợi Được Hưởng (Benefits) -->
           <section class="jd-section-card" aria-labelledby="headingBenefits">
             <h2 class="jd-section-title" id="headingBenefits">
               <span class="jd-section-title-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
               <span>3. Quyền Lợi Được Hưởng (Benefits)</span>
             </h2>
             <div class="benefits-grid" id="jdBenefitsGrid">
-              <!-- Render lưới quyền lợi đãi ngộ -->
+
             </div>
           </section>
 
-          <!-- 4. Tổng Quan Về Doanh Nghiệp Tuyển Dụng (Company Profile) -->
           <section class="company-profile-box" aria-labelledby="headingCompany">
             <h2 class="jd-section-title" id="headingCompany">
               <span class="jd-section-title-icon" aria-hidden="true"><i class="fa-regular fa-building"></i></span>
@@ -201,25 +165,21 @@
             </div>
           </section>
 
-          <!-- 5. Việc Làm Tương Tự Gợi Ý (Similar Jobs) -->
           <section class="jd-section-card" aria-labelledby="headingSimilar">
             <h2 class="jd-section-title" id="headingSimilar">
               <span class="jd-section-title-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
               <span>5. Cơ Hội Việc Làm Tương Tự Có Thể Bạn Quan Tâm</span>
             </h2>
             <div class="similar-jobs-wrap" id="similarJobsContainer">
-              <!-- Render danh sách việc làm gợi ý -->
+              <!-- Main list -->
             </div>
           </section>
 
         </div>
 
-        <!-- -------------------------------------------------------------------
-             CỘT PHẢI (~30%): KHỐI HÀNH ĐỘNG GHIM NỔI (STICKY ACTION BOX)
-             ------------------------------------------------------------------- -->
+        <!-- Sticky apply sidebar -->
         <aside class="job-sidebar-sticky" aria-label="Bảng tóm tắt và hành động ứng tuyển">
 
-          <!-- Sticky Action Box (Chuẩn Wireframe 5.3) -->
           <div class="sticky-action-box">
             <div class="action-box-salary-row">
               <div class="action-box-salary-label">Mức Thu Nhập Dự Kiến</div>
@@ -253,13 +213,11 @@
               </div>
             </div>
 
-            <!-- Nút Kêu Gọi Hành Động Ứng Tuyển Chính (High Visibility CTA) -->
             <button type="button" class="btn-apply-main btn-trigger-apply" aria-haspopup="dialog" aria-controls="applyModal">
               <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
               <span>ỨNG TUYỂN NGAY</span>
             </button>
 
-            <!-- Hàng nút phụ: Lưu tin & Chia sẻ -->
             <div class="action-box-sub-btns">
               <button type="button" class="btn-sub-action" id="btnBookmarkJob" title="Lưu việc làm vào danh sách yêu thích">
                 <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
@@ -276,7 +234,6 @@
             </p>
           </div>
 
-          <!-- Thông tin chuyên viên nhân sự phụ trách -->
           <div class="recruiter-contact-card">
             <div class="recruiter-header">
               <div class="recruiter-avatar" aria-hidden="true"><i class="fa-solid fa-user-tie"></i></div>
@@ -300,12 +257,10 @@
     </div>
   </main>
 
-  <!-- =========================================================================
-       4. CỬA SỔ MODAL NỘP HỒ SƠ ỨNG TUYỂN (APPLY MODAL — WIREFRAME 5.3 QTTK)
-       ========================================================================= -->
+  <!-- Apply modal -->
   <div class="modal-backdrop" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="modalJobTitle">
     <div class="modal-dialog">
-      <!-- Đầu Modal -->
+
       <div class="modal-header">
         <div class="modal-title-group">
           <h3 id="modalJobTitle">Nộp Hồ Sơ Ứng Tuyển</h3>
@@ -316,48 +271,45 @@
         </button>
       </div>
 
-      <!-- Thân Form Modal -->
       <form id="applyJobForm" class="modal-body">
-        <!-- Họ và tên ứng viên -->
+
         <div class="form-group">
           <label for="applicantName" class="form-label">Họ và tên của bạn <span class="req">*</span></label>
-          <input 
-            type="text" 
-            id="applicantName" 
-            class="form-control" 
-            placeholder="Ví dụ: Nguyễn Văn An" 
-            required 
+          <input
+            type="text"
+            id="applicantName"
+            class="form-control"
+            placeholder="Ví dụ: Nguyễn Văn An"
+            required
             aria-required="true"
           />
         </div>
 
-        <!-- Email & Số điện thoại (2 cột) -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
           <div class="form-group">
             <label for="applicantEmail" class="form-label">Địa chỉ Email <span class="req">*</span></label>
-            <input 
-              type="email" 
-              id="applicantEmail" 
-              class="form-control" 
-              placeholder="example@student.ut.edu.vn" 
-              required 
+            <input
+              type="email"
+              id="applicantEmail"
+              class="form-control"
+              placeholder="example@student.ut.edu.vn"
+              required
               aria-required="true"
             />
           </div>
           <div class="form-group">
             <label for="applicantPhone" class="form-label">Số điện thoại <span class="req">*</span></label>
-            <input 
-              type="tel" 
-              id="applicantPhone" 
-              class="form-control" 
-              placeholder="0912 345 678" 
-              required 
+            <input
+              type="tel"
+              id="applicantPhone"
+              class="form-control"
+              placeholder="0912 345 678"
+              required
               aria-required="true"
             />
           </div>
         </div>
 
-        <!-- Chọn CV có sẵn trong Kho CV hoặc tải tệp PDF mới -->
         <div class="form-group">
           <label class="form-label">Hồ sơ CV ứng tuyển đính kèm <span class="req">*</span></label>
           <div id="savedResumeSection" style="display: none; flex-direction: column; gap: 8px; margin-bottom: 10px;"></div>
@@ -372,7 +324,6 @@
             <input type="file" id="cvFileInput" accept=".pdf,application/pdf" style="display: none;" />
           </div>
 
-          <!-- Thông báo tệp đã chọn -->
           <div class="file-selected-badge" id="fileSelectedBadge">
             <div class="file-info">
               <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
@@ -384,17 +335,15 @@
           </div>
         </div>
 
-        <!-- Thư ngỏ / Lời giới thiệu -->
         <div class="form-group">
           <label for="applicantCoverLetter" class="form-label">Thư ngỏ / Giới thiệu ngắn về bản thân (Không bắt buộc)</label>
-          <textarea 
-            id="applicantCoverLetter" 
-            class="form-control" 
+          <textarea
+            id="applicantCoverLetter"
+            class="form-control"
             placeholder="Em mong muốn ứng tuyển vị trí này vì phù hợp với kinh nghiệm và định hướng nghề nghiệp của bản thân..."
           ></textarea>
         </div>
 
-        <!-- Điều khoản cam kết -->
         <div style="margin-bottom: var(--space-8);">
           <label style="display: flex; align-items: flex-start; gap: 8px; font-size: var(--text-xs); color: var(--color-muted); cursor: pointer;">
             <input type="checkbox" required checked style="accent-color: var(--color-primary); margin-top: 2px;" />
@@ -402,7 +351,7 @@
           </label>
         </div>
 
-        <!-- Đáy Modal: Các nút hành động -->
+        <!-- Apply modal -->
         <div class="modal-footer" style="padding-left: 0; padding-right: 0; margin-top: var(--space-16);">
           <button type="button" class="btn btn-outline" id="btnCancelModal">Hủy Bỏ</button>
           <button type="submit" class="btn btn-accent" id="btnSubmitApplication">
@@ -414,9 +363,6 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       5. THANH STICKY ỨNG TUYỂN DƯỚI ĐÁY TRÊN THIẾT BỊ DI ĐỘNG (< 1024PX)
-       ========================================================================= -->
   <div class="mobile-sticky-apply-bar" aria-label="Thanh ứng tuyển nhanh di động">
     <div class="mobile-bar-inner">
       <div class="mobile-bar-salary">
@@ -430,17 +376,11 @@
     </div>
   </div>
 
-  <!-- =========================================================================
-       <<< KẾT THÚC PHẠM VI CODE DO HỒ TRÚC GIA HÂN (056306004131) ĐẢM NHIỆM <<<
-       ========================================================================= -->
-
-  <!-- =========================================================================
-       6. CHÂN TRANG SITEMAP TOÀN DIỆN (SITE FOOTER — CHUẨN ZERO DEAD-END)
-       ========================================================================= -->
+  <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
-        <!-- Cột 1: Thông tin thương hiệu & Dự án Nhóm 5 -->
+
         <div>
           <div class="header-brand" style="margin-bottom: var(--space-16); color: #ffffff;">
             <div class="brand-icon" style="background:#1e40af;"><i class="fa-solid fa-briefcase"></i></div>
@@ -455,7 +395,6 @@
           </p>
         </div>
 
-        <!-- Cột 2: Dành Cho Ứng Viên -->
         <div>
           <h4 class="footer-col-title">Dành Cho Ứng Viên</h4>
           <ul class="footer-links">
@@ -467,7 +406,6 @@
           </ul>
         </div>
 
-        <!-- Cột 3: Dành Cho Doanh Nghiệp -->
         <div>
           <h4 class="footer-col-title">Dành Cho Doanh Nghiệp</h4>
           <ul class="footer-links">
@@ -479,7 +417,6 @@
           </ul>
         </div>
 
-        <!-- Cột 4: Đăng Ký Nhận Bản Tin Việc Làm -->
         <div>
           <h4 class="footer-col-title">Đăng Ký Nhận Tin Tuyển Dụng</h4>
           <p class="footer-newsletter-p">Nhận thông báo việc làm mới nhất phù hợp với chuyên ngành của bạn mỗi sáng Thứ Hai.</p>
@@ -490,7 +427,6 @@
         </div>
       </div>
 
-      <!-- Thanh bản quyền đáy trang & Liên kết quay lại Hub -->
       <div class="footer-bottom">
         <div>
           <p>© 2026 Nhóm 5 — Đồ án Lập trình Website (Web Programming). GVHD: ThS. Trần Thịnh Mạnh Đức.</p>
@@ -505,7 +441,6 @@
     </div>
   </footer>
 
-  <!-- Nạp tệp kịch bản JavaScript điều khiển -->
   <script src="./assets/js/api.js"></script>
   <script src="./assets/js/main.js"></script>
   <script src="./assets/js/job-detail.js"></script>

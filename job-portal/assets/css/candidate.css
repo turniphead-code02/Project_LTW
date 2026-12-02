@@ -1,15 +1,6 @@
-/* ==========================================================================
-   MODULE 3: CANDIDATE DASHBOARD & PROFILE MANAGEMENT STYLES
-   --------------------------------------------------------------------------
-   Thành viên đảm nhiệm: NGUYỄN PHÚ QUANG
-   Mã số sinh viên (MSSV): 036206029474
-   Nhóm 5 — Lập trình Website — Trường ĐH Giao Thông Vận Tải TP.HCM (UTH)
-   Quy chuẩn: Báo cáo QTTK.html & Hệ thống Design Tokens variables.css
-   ========================================================================== */
+/* MODULE 3: CANDIDATE DASHBOARD & PROFILE MANAGEMENT STYLES — Thành viên đảm nhiệm: NGUYỄN PHÚ QUANG */
 
-/* --------------------------------------------------------------------------
-   1. BỐ CỤC TỔNG THỂ (CANDIDATE LAYOUT)
-   -------------------------------------------------------------------------- */
+/* BỐ CỤC TỔNG THỂ (CANDIDATE LAYOUT) */
 .candidate-page-body {
   background-color: var(--color-bg-page);
   color: var(--color-body);
@@ -24,9 +15,7 @@
   position: relative;
 }
 
-/* --------------------------------------------------------------------------
-   2. THANH BÊN ĐIỀU HƯỚNG ỨNG VIÊN (CANDIDATE SIDEBAR)
-   -------------------------------------------------------------------------- */
+/* THANH BÊN ĐIỀU HƯỚNG ỨNG VIÊN (CANDIDATE SIDEBAR) */
 .candidate-sidebar {
   width: 280px;
   background-color: var(--color-surface);
@@ -194,9 +183,7 @@
   border-color: var(--color-danger);
 }
 
-/* --------------------------------------------------------------------------
-   3. VÙNG NỘI DUNG CHÍNH (CANDIDATE MAIN)
-   -------------------------------------------------------------------------- */
+/* VÙNG NỘI DUNG CHÍNH (CANDIDATE MAIN) */
 .candidate-main {
   flex: 1;
   padding: var(--space-32);
@@ -221,9 +208,7 @@
   font-size: var(--text-small);
 }
 
-/* --------------------------------------------------------------------------
-   4. THẺ THỐNG KÊ ĐỘ HOÀN THIỆN HỒ SƠ (COMPLETION CARD)
-   -------------------------------------------------------------------------- */
+/* THẺ THỐNG KÊ ĐỘ HOÀN THIỆN HỒ SƠ (COMPLETION CARD) */
 .dashboard-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -304,9 +289,7 @@
   flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   5. BỐ CỤC LƯỚI 2 CỘT QUẢN LÝ HỒ SƠ (DASHBOARD GRID)
-   -------------------------------------------------------------------------- */
+/* BỐ CỤC LƯỚI 2 CỘT QUẢN LÝ HỒ SƠ (DASHBOARD GRID) */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -341,9 +324,7 @@
   color: var(--color-primary);
 }
 
-/* --------------------------------------------------------------------------
-   6. BIỂU MẪU NHẬP LIỆU (FORMS & INPUTS)
-   -------------------------------------------------------------------------- */
+/* BIỂU MẪU NHẬP LIỆU (FORMS & INPUTS) */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -418,9 +399,7 @@
   border-top: 1px solid var(--color-border-light);
 }
 
-/* --------------------------------------------------------------------------
-   7. DANH SÁCH HỌC VẤN (EDUCATION LIST)
-   -------------------------------------------------------------------------- */
+/* DANH SÁCH HỌC VẤN (EDUCATION LIST) */
 .education-list {
   display: flex;
   flex-direction: column;
@@ -473,9 +452,7 @@
   background: var(--color-danger-soft);
 }
 
-/* --------------------------------------------------------------------------
-   8. DANH SÁCH KỸ NĂNG (SKILLS SECTION & TAGS)
-   -------------------------------------------------------------------------- */
+/* DANH SÁCH KỸ NĂNG (SKILLS SECTION & TAGS) */
 .skill-input-group {
   display: flex;
   gap: var(--space-8);
@@ -560,9 +537,7 @@
   border-color: var(--color-primary-light);
 }
 
-/* --------------------------------------------------------------------------
-   9. QUẢN LÝ KHO CV (RESUME MANAGEMENT & UPLOAD BOX)
-   -------------------------------------------------------------------------- */
+/* QUẢN LÝ KHO CV (RESUME MANAGEMENT & UPLOAD BOX) */
 .resume-list {
   display: flex;
   flex-direction: column;
@@ -670,9 +645,7 @@
   margin-top: 8px;
 }
 
-/* --------------------------------------------------------------------------
-   10. LIÊN KẾT CÁ NHÂN (PORTFOLIO & GITHUB)
-   -------------------------------------------------------------------------- */
+/* LIÊN KẾT CÁ NHÂN (PORTFOLIO & GITHUB) */
 .input-icon-group {
   position: relative;
   display: flex;
@@ -704,9 +677,7 @@
   transform: scale(1.15);
 }
 
-/* --------------------------------------------------------------------------
-   11. PHÂN HỆ ĐƠN ỨNG TUYỂN & STEPPER 4 BƯỚC (QUY TẮC #9 & WIREFRAME 5.4)
-   -------------------------------------------------------------------------- */
+/* PHÂN HỆ ĐƠN ỨNG TUYỂN & STEPPER 4 BƯỚC */
 .tab-content-panel {
   display: none;
 }
@@ -791,7 +762,6 @@
   color: var(--color-muted);
 }
 
-/* Empty state */
 .empty-state-box {
   background: var(--color-surface);
   border: 2px dashed var(--color-border);
@@ -820,9 +790,7 @@
   margin-bottom: var(--space-20);
 }
 
-/* --------------------------------------------------------------------------
-   12. NÚT BẤM DÙNG CHUNG (BUTTONS)
-   -------------------------------------------------------------------------- */
+/* NÚT BẤM DÙNG CHUNG (BUTTONS) */
 .btn-primary {
   background-color: var(--color-primary);
   color: #ffffff;
@@ -867,9 +835,7 @@
   font-size: 0.8rem;
 }
 
-/* --------------------------------------------------------------------------
-   13. RESPONSIVE BREAKPOINTS (MOBILE & TABLET)
-   -------------------------------------------------------------------------- */
+/* RESPONSIVE BREAKPOINTS (MOBILE & TABLET) */
 @media (max-width: 1024px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
@@ -912,9 +878,7 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   14. THÀNH PHẦN KPI & BỘ LỌC CHO TRANG THEO DÕI ĐƠN ỨNG TUYỂN (MY APPLICATIONS)
-   -------------------------------------------------------------------------- */
+/* THÀNH PHẦN KPI & BỘ LỌC CHO TRANG THEO DÕI ĐƠN ỨNG TUYỂN (MY APPLICATIONS) */
 .kpi-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -967,7 +931,6 @@
   margin-top: 2px;
 }
 
-/* Thanh tìm kiếm và bộ lọc trạng thái đơn */
 .app-filter-strip {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -1069,7 +1032,6 @@
   white-space: nowrap;
 }
 
-/* Modal styling cho lịch phỏng vấn và thư giới thiệu */
 .app-modal-info-row {
   display: flex;
   align-items: flex-start;
@@ -1105,7 +1067,6 @@
   flex-wrap: wrap;
 }
 
-/* Card Đơn ứng tuyển (my-applications.html) */
 .application-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -1291,9 +1252,7 @@
   }
 }
 
-/* ==========================================================================
-   MODAL HỆ THỐNG ỨNG VIÊN (CLEAR ALL, INTERVIEW, LETTER, CONFIRM)
-   ========================================================================== */
+/* MODAL HỆ THỐNG ỨNG VIÊN (CLEAR ALL, INTERVIEW, LETTER, CONFIRM) */
 .candidate-modal-backdrop {
   position: fixed;
   inset: 0;

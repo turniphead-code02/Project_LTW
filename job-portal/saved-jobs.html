@@ -7,21 +7,17 @@
 
     <title>Việc Làm Đã Lưu — JobPortal</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- CSS dùng chung của hệ thống -->
     <link rel="stylesheet" href="./assets/css/variables.css">
     <link rel="stylesheet" href="./assets/css/base.css">
     <link rel="stylesheet" href="./assets/css/components.css">
     <link rel="stylesheet" href="./assets/css/toast.css">
 
-    <!-- CSS phân hệ Ứng viên & Tra cứu việc làm -->
     <link rel="stylesheet" href="./assets/css/candidate.css">
     <link rel="stylesheet" href="./assets/css/jobs.css">
 
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
@@ -140,32 +136,17 @@
 
 <body class="candidate-page-body">
 
-    <!-- =========================================================================
-         THÔNG TIN PHÂN CÔNG ĐỒ ÁN (MODULE 3 - TASK ASSIGNMENT)
-         -------------------------------------------------------------------------
-         Thành viên đảm nhiệm: NGUYỄN PHÚ QUANG
-         Mã số sinh viên (MSSV): 036206029474
-         Đơn vị: Nhóm 5 — Khoa Công Nghệ Thông Tin — Trường ĐH Giao Thông Vận Tải TP.HCM (UTH)
-         Học phần: Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức
-         
-         PHẠM VI ĐẢM NHIỆM:
-         - Tệp HTML: saved-jobs.html (Trang danh sách việc làm đã lưu của ứng viên)
-         - Tệp JS: assets/js/saved-jobs.js (Logic quản lý Bookmark, bộ lọc đa tiêu chí, KPI, xóa an toàn)
-         - Căn cứ thiết kế: Wireframe Phân Hệ Ứng Viên & Đồng bộ tiêu chuẩn đồ án JobPortal
-         ========================================================================= -->
+    <!-- MODULE 3 — NGUYỄN PHÚ QUANG (MSSV: 036206029474) — Nhóm 5 UTH -->
 
-    <!-- =========================================================================
-         1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER NAVBAR — ĐỒNG BỘ TOÀN DỰ ÁN)
-         ========================================================================= -->
+    <!-- Header -->
     <header class="site-header" role="banner">
         <div class="container header-inner">
-            <!-- Cụm Logo thương hiệu JobPortal UTH -->
+
             <a href="./index.html" class="header-brand" aria-label="Trang chủ JobPortal">
                 <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
                 <div class="brand-text">Job<span>Portal</span><span class="brand-badge">CAREER HUB</span></div>
             </a>
 
-            <!-- Menu điều hướng chính -->
             <nav class="header-nav" id="headerNav" role="navigation" aria-label="Điều hướng chính">
                 <a href="./index.html" class="nav-link">Trang Chủ</a>
                 <a href="./jobs.html" class="nav-link">Tìm Việc Làm</a>
@@ -173,7 +154,6 @@
                 <a href="./index.html#employers" class="nav-link">Doanh Nghiệp</a>
             </nav>
 
-            <!-- Cụm thông tin tài khoản bên phải -->
             <div class="header-actions">
                 <a href="./employer-dashboard.html" class="btn-employer-slug" title="Dành cho nhà tuyển dụng đăng tin">
                     <i class="fa-regular fa-building" aria-hidden="true"></i>
@@ -185,7 +165,6 @@
                     <span id="headerUserName" style="font-size: 0.875rem; font-weight: 600; color: var(--color-dark);">Ứng viên</span>
                 </div>
 
-                <!-- Nút menu mobile -->
                 <button class="mobile-toggle-btn"
                         id="mobileMenuBtn"
                         type="button"
@@ -198,13 +177,10 @@
         </div>
     </header>
 
-
-    <!-- =========================================================================
-         2. BỐ CỤC PHÂN HỆ ỨNG VIÊN (CANDIDATE DASHBOARD LAYOUT)
-         ========================================================================= -->
+    <!-- Candidate portal layout -->
     <div class="candidate-layout">
 
-        <!-- ==================== SIDEBAR TRÁI ĐIỀU HƯỚNG ==================== -->
+        <!-- Sidebar navigation -->
         <aside class="candidate-sidebar" aria-label="Menu quản trị ứng viên">
 
             <div class="sidebar-profile">
@@ -215,7 +191,6 @@
                 </span>
             </div>
 
-            <!-- Menu các phân hệ của Ứng viên -->
             <nav class="sidebar-menu" aria-label="Menu chức năng ứng viên">
                 <a href="./candidate-dashboard.html" class="sidebar-link">
                     <i class="fa-regular fa-user" aria-hidden="true"></i>
@@ -254,11 +229,9 @@
 
         </aside>
 
-
-        <!-- ==================== VÙNG NỘI DUNG CHÍNH (MAIN CONTENT) ==================== -->
+        <!-- Main content -->
         <main class="candidate-main" id="mainContent" role="main">
 
-            <!-- Tiêu đề trang & Dẫn nhập -->
             <div class="page-heading">
                 <h1>Việc Làm Đã Lưu</h1>
                 <p>
@@ -266,10 +239,7 @@
                 </p>
             </div>
 
-
-            <!-- =================================================================
-                 1. KHỐI THỐNG KÊ KPI NHANH (SUMMARY METRICS)
-                 ================================================================= -->
+            <!-- KPI metrics -->
             <section class="kpi-stats-grid" aria-label="Thống kê tổng quan việc làm đã lưu">
                 <div class="kpi-card">
                     <div class="kpi-icon-wrap" style="background: var(--color-primary-soft); color: var(--color-primary);">
@@ -312,12 +282,9 @@
                 </div>
             </section>
 
-
-            <!-- =================================================================
-                 2. THANH CÔNG CỤ TÌM KIẾM, BỘ LỌC VÀ THAO TÁC (TOOLBAR)
-                 ================================================================= -->
+            <!-- Filter toolbar -->
             <section class="saved-jobs-toolbar" aria-label="Công cụ tìm kiếm và lọc việc làm đã lưu">
-                <!-- Ô tìm kiếm từ khóa -->
+
                 <div class="saved-search-box">
                     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                     <input type="text"
@@ -326,9 +293,8 @@
                            aria-label="Tìm việc làm đã lưu">
                 </div>
 
-                <!-- Cụm bộ lọc Dropdown & Nút Xóa tất cả -->
                 <div class="saved-filter-controls">
-                    <!-- Lọc theo địa điểm -->
+
                     <select id="savedLocationFilter" aria-label="Lọc theo địa điểm">
                         <option value="all">Tất cả địa điểm</option>
                         <option value="hcm">TP. Hồ Chí Minh</option>
@@ -338,7 +304,6 @@
                         <option value="remote">Làm từ xa (Remote)</option>
                     </select>
 
-                    <!-- Lọc theo hình thức làm việc -->
                     <select id="savedWorkTypeFilter" aria-label="Lọc theo hình thức làm việc">
                         <option value="all">Tất cả hình thức</option>
                         <option value="full_time">Toàn thời gian</option>
@@ -347,14 +312,12 @@
                         <option value="remote">Làm việc từ xa</option>
                     </select>
 
-                    <!-- Sắp xếp -->
                     <select id="savedSortSelect" aria-label="Sắp xếp danh sách">
                         <option value="default">Mới lưu gần đây</option>
                         <option value="salary-desc">Mức lương cao nhất</option>
                         <option value="deadline-asc">Hạn nộp gần nhất</option>
                     </select>
 
-                    <!-- Nút xóa tất cả -->
                     <button type="button" class="btn-clear-saved" id="btnClearAllSaved" title="Xóa toàn bộ danh sách việc làm đã lưu">
                         <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
                         <span>Xóa tất cả</span>
@@ -362,10 +325,6 @@
                 </div>
             </section>
 
-
-            <!-- =================================================================
-                 3. THANH TAB LỌC NHANH (QUICK FILTER PILLS & STATUS COUNT)
-                 ================================================================= -->
             <div class="app-filter-strip" style="margin-bottom: var(--space-16);">
                 <div class="app-filter-pills-row" role="tablist" aria-label="Phân loại việc làm đã lưu">
                     <button type="button" class="app-filter-pill active" data-filter="all" role="tab">
@@ -391,18 +350,10 @@
                 </div>
             </div>
 
-
-            <!-- =================================================================
-                 4. DANH SÁCH THẺ VIỆC LÀM ĐÃ LƯU (DYNAMIC RENDER CONTAINER)
-                 ================================================================= -->
             <div id="savedJobsList" class="saved-jobs-list-container">
-                <!-- JS sẽ render các thẻ .job-listing-item tại đây -->
+
             </div>
 
-
-            <!-- =================================================================
-                 5. TRẠNG THÁI RỖNG (EMPTY STATE — KHI CHƯA LƯU HOẶC KHÔNG CÓ KẾT QUẢ)
-                 ================================================================= -->
             <div id="emptyStateBox" class="empty-state-box" style="display: none;">
                 <div style="font-size: 3.5rem; margin-bottom: 12px; color: var(--color-danger);">
                     <i class="fa-regular fa-heart"></i>
@@ -421,10 +372,6 @@
 
     </div>
 
-
-    <!-- =========================================================================
-         6. HỘP THOẠI MODAL XÁC NHẬN XÓA TẤT CẢ (CLEAR ALL CONFIRMATION MODAL)
-         ========================================================================= -->
     <div id="clearModal" class="candidate-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
         <div class="candidate-modal-card" style="max-width: 440px; text-align: center;">
             <div style="width: 56px; height: 56px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 16px;">
@@ -447,17 +394,13 @@
                     <i class="fa-regular fa-trash-can"></i> Xóa Tất Cả
                 </button>
             </div>
-            
+
             <button type="button" class="btn-close-modal" id="btnCloseClearModal" aria-label="Đóng cửa sổ" style="position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--color-muted);">
                 &times;
             </button>
         </div>
     </div>
 
-
-    <!-- =========================================================================
-         7. HỆ THỐNG TOAST THÔNG BÁO DÙNG CHUNG
-         ========================================================================= -->
     <div id="candidateConfirmModal" class="candidate-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="candConfirmTitle">
         <div class="candidate-modal-card" style="max-width: 430px;">
             <div class="modal-header-row">
@@ -474,10 +417,6 @@
 
     <div id="toastContainer" class="toast-container" role="status" aria-live="polite"></div>
 
-
-    <!-- =========================================================================
-         8. JAVASCRIPT LOGIC
-         ========================================================================= -->
     <script src="./assets/js/main.js"></script>
     <script src="./assets/js/toast.js"></script>
     <script src="./assets/js/api.js"></script>

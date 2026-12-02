@@ -1,10 +1,7 @@
 /**
- * ============================================================================
  * PHÂN HỆ CORE & TRANG CHỦ: HOME & METADATA API ROUTES
  * Thành viên phụ trách: TRẦN HỮU THÀNH (MSSV: 044206000003 - Nhóm trưởng)
- * Nhánh Git: main / core_TranHuuThanh
  * Bảng CSDL sử dụng: jobs, companies, categories, locations, users
- * ============================================================================
  */
 
 const express = require('express');

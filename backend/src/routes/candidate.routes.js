@@ -1,11 +1,8 @@
 /**
- * ============================================================================
  * MODULE 3: KHÔNG GIAN ỨNG VIÊN, KHO HỒ SƠ CV, ĐƠN ỨNG TUYỂN & VIỆC LÀM ĐÃ LƯU
  * Thành viên phụ trách: NGUYỄN PHÚ QUANG (MSSV: 036206029474)
- * Nhánh Git: module_3_NguyenPhuQuang
  * Bảng CSDL sử dụng: users, resumes, applications, saved_jobs, jobs, companies, locations
  * Giao diện kết nối: candidate-dashboard.html, my-applications.html, saved-jobs.html
- * ============================================================================
  */
 
 const express = require('express');
@@ -54,9 +51,7 @@ function safeJsonArray(raw) {
 }
 
 /**
- * ----------------------------------------------------------------------------
  * 0. THÔNG TIN CÁ NHÂN & THỐNG KÊ DASHBOARD ỨNG VIÊN
- * ----------------------------------------------------------------------------
  */
 
 // GET /api/v1/candidate/profile
@@ -213,9 +208,7 @@ router.get('/stats', async (req, res) => {
 });
 
 /**
- * ----------------------------------------------------------------------------
  * 1. QUẢN LÝ KHO CV CÁ NHÂN (Bảng `resumes`)
- * ----------------------------------------------------------------------------
  */
 
 // GET /api/v1/candidate/resumes
@@ -545,9 +538,7 @@ router.get('/resumes/:id/download', async (req, res) => {
 });
 
 /**
- * ----------------------------------------------------------------------------
  * 2. LỊCH SỬ ĐƠN ỨNG TUYỂN & TIẾN TRÌNH 4 BƯỚC (Bảng `applications`)
- * ----------------------------------------------------------------------------
  */
 
 // GET /api/v1/candidate/applications
@@ -661,9 +652,7 @@ router.delete('/applications/:id', handleWithdrawApplication);
 router.patch('/applications/:id/withdraw', handleWithdrawApplication);
 
 /**
- * ----------------------------------------------------------------------------
  * 3. DANH SÁCH VIỆC LÀM ĐÃ LƯU (Bảng `saved_jobs`)
- * ----------------------------------------------------------------------------
  */
 
 // GET /api/v1/candidate/saved-jobs

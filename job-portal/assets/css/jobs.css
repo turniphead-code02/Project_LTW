@@ -1,28 +1,6 @@
-/* ==========================================================================
-   MODULE 1: TRANG TRA CỨU & BỘ LỌC VIỆC LÀM (JOBS LISTING & SEARCH STYLES)
-   --------------------------------------------------------------------------
-   Thành viên đảm nhiệm: NGUYỄN LÊ GIA HÂN
-   Mã số sinh viên (MSSV): 083306010188
-   Nhánh Git phát triển: le_han (Đã merge vào main)
-   Học phần: Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức — Nhóm 5 UTH
-   Kiến trúc & Chuẩn mực:
-     - Wireframe Mục 5.2 (Mô thức Sidebar Layout 280px : 1fr) trong QTTK.html
-     - Quy tắc Responsive 5.7 (Off-canvas Drawer & Backdrop Blur trên Mobile)
-   
-   DANH MỤC PHÂN ĐOẠN ĐẢM NHIỆM TRONG TỆP NÀY:
-     - Mục 1 (Dòng 20 - 90): Thanh Breadcrumb & Khối tìm kiếm nhanh (Top Bar Strip)
-     - Mục 2 (Dòng 91 - 100): Bố cục lưới 2 cột Sidebar Layout (280px : 1fr)
-     - Mục 3 (Dòng 101 - 210): Cột trái — Bộ lọc đa tiêu chí (Sticky Sidebar)
-     - Mục 4 (Dòng 211 - 310): Cột phải — Thanh kết quả, sắp xếp & Active Filter Chips
-     - Mục 5 (Dòng 311 - 430): Thẻ danh sách việc làm (Viền xanh trái 4.5px, pill lương)
-     - Mục 6 (Dòng 431 - 480): Linh kiện phân trang danh sách (Pagination)
-     - Mục 7 (Dòng 481 - 510): Trạng thái rỗng không có kết quả (Empty State)
-     - Mục 8 (Dòng 511 - hết): Quy tắc thích ứng màn hình Tablet & Mobile Drawer
-   ========================================================================== */
+/* MODULE 1: TRANG TRA CỨU & BỘ LỌC VIỆC LÀM (JOBS LISTING & SEARCH STYLES) — Thành viên đảm nhiệm: NGUYỄN LÊ GIA HÂN */
 
-/* --------------------------------------------------------------------------
-   1. THANH BREADCRUMB & KHỐI TÌM KIẾM NHANH (TOP BAR)
-   -------------------------------------------------------------------------- */
+/* THANH BREADCRUMB & KHỐI TÌM KIẾM NHANH (TOP BAR) */
 .jobs-page-header {
   background: linear-gradient(180deg, #ffffff 0%, var(--color-bg-page) 100%);
   border-bottom: 1px solid var(--color-border);
@@ -101,7 +79,6 @@
   min-width: 180px;
 }
 
-/* Thanh chọn nhanh Ngành nghề đa lĩnh vực */
 .jobs-category-ribbon {
   display: flex;
   flex-wrap: wrap;
@@ -161,9 +138,7 @@
   background: #f8fafc;
 }
 
-/* --------------------------------------------------------------------------
-   2. BỐ CỤC 2 CỘT SIDEBAR LAYOUT (304PX : 1FR)
-   -------------------------------------------------------------------------- */
+/* BỐ CỤC 2 CỘT SIDEBAR LAYOUT (304PX : 1FR) */
 .jobs-layout-grid {
   display: grid;
   grid-template-columns: 304px 1fr;
@@ -172,9 +147,7 @@
   padding: 28px 0 var(--space-80);
 }
 
-/* --------------------------------------------------------------------------
-   3. CỘT TRÁI: BỘ LỌC ĐA TIÊU CHÍ (ENTERPRISE STICKY SIDEBAR)
-   -------------------------------------------------------------------------- */
+/* CỘT TRÁI: BỘ LỌC ĐA TIÊU CHÍ (ENTERPRISE STICKY SIDEBAR) */
 .jobs-filter-sidebar {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -260,7 +233,6 @@
   padding: 4px;
 }
 
-/* Từng nhóm bộ lọc (Filter Groups) */
 .filter-group {
   margin-bottom: 16px;
   padding-bottom: 16px;
@@ -296,7 +268,6 @@
   text-align: center;
 }
 
-/* Styled Form Controls trong Bộ Lọc */
 .module1-filter-control {
   display: block;
   width: 100%;
@@ -448,16 +419,13 @@
   font-family: var(--font-family-mono);
 }
 
-/* --------------------------------------------------------------------------
-   4. CỘT PHẢI: KẾT QUẢ VIỆC LÀM & THANH ĐIỀU KHIỂN (RESULTS CONTAINER)
-   -------------------------------------------------------------------------- */
+/* CỘT PHẢI: KẾT QUẢ VIỆC LÀM & THANH ĐIỀU KHIỂN (RESULTS CONTAINER) */
 .jobs-results-container {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
 }
 
-/* Thanh thông số kết quả & sắp xếp */
 .results-control-bar {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -501,7 +469,6 @@
   cursor: pointer;
 }
 
-/* Nút mở bộ lọc trên mobile */
 .btn-mobile-filter {
   display: none;
   align-items: center;
@@ -515,7 +482,6 @@
   border-radius: var(--radius-btn);
 }
 
-/* Thanh các bộ lọc đang kích hoạt (Active Filter Chips) */
 .active-chips-bar {
   display: flex;
   align-items: center;
@@ -557,9 +523,7 @@
   color: var(--color-danger);
 }
 
-/* --------------------------------------------------------------------------
-   5. DANH SÁCH THẺ VIỆC LÀM (ENTERPRISE LISTING FEED WITH CLEAN SPACING)
-   -------------------------------------------------------------------------- */
+/* DANH SÁCH THẺ VIỆC LÀM (ENTERPRISE LISTING FEED WITH CLEAN SPACING) */
 .jobs-list {
   display: flex;
   flex-direction: column;
@@ -764,9 +728,7 @@
   color: #ffffff;
 }
 
-/* --------------------------------------------------------------------------
-   6. PHÂN TRANG (PAGINATION COMPONENT — CHUẨN MỤC 5.2 QTTK)
-   -------------------------------------------------------------------------- */
+/* PHÂN TRANG */
 .pagination-wrap {
   display: flex;
   align-items: center;
@@ -815,9 +777,7 @@
   pointer-events: none;
 }
 
-/* --------------------------------------------------------------------------
-   7. TRẠNG THÁI KHÔNG TÌM THẤY KẾT QUẢ (EMPTY STATE)
-   -------------------------------------------------------------------------- */
+/* TRẠNG THÁI KHÔNG TÌM THẤY KẾT QUẢ (EMPTY STATE) */
 .empty-state-box {
   background: var(--color-surface);
   border: 1.5px dashed var(--color-border);
@@ -844,9 +804,7 @@
   margin: 0 auto var(--space-20);
 }
 
-/* --------------------------------------------------------------------------
-   8. ĐÁP ỨNG THIẾT BỊ DI ĐỘNG (RESPONSIVE RULES CHO SIDEBAR LAYOUT)
-   -------------------------------------------------------------------------- */
+/* ĐÁP ỨNG THIẾT BỊ DI ĐỘNG (RESPONSIVE RULES CHO SIDEBAR LAYOUT) */
 @media (max-width: 1024px) {
   .jobs-layout-grid {
     grid-template-columns: 1fr;
@@ -868,7 +826,6 @@
     color: var(--color-dark);
   }
 
-  /* Biến Sidebar thành Modal Bottom Sheet / Drawer trên Mobile */
   .jobs-filter-sidebar {
     position: fixed;
     top: 0;
@@ -923,8 +880,6 @@
   }
 }
 
-
-/* Ngăn kéo Xem nhanh JD (Quick Preview Drawer kiểu ITViec) */
 .job-quick-backdrop {
   position: fixed;
   inset: 0;
@@ -977,4 +932,84 @@
   display: flex;
   gap: 10px;
   background: #f8fafc;
+}
+
+/* DARK MODE OVERRIDES CHO TRANG TÌM VIỆC */
+html[data-theme="dark"] .jobs-page-header {
+  background: linear-gradient(180deg, #0f172a 0%, var(--color-bg-page) 100%);
+}
+
+html[data-theme="dark"] .cat-ribbon-pill,
+html[data-theme="dark"] .filter-preset-btn,
+html[data-theme="dark"] .btn-reset-filters,
+html[data-theme="dark"] .module1-filter-control,
+html[data-theme="dark"] .job-item-meta-item,
+html[data-theme="dark"] .btn-bookmark-job {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+  color: var(--color-body);
+}
+
+html[data-theme="dark"] .cat-ribbon-more {
+  background: var(--color-surface);
+  color: var(--color-primary-light);
+}
+
+html[data-theme="dark"] .cat-ribbon-pill:hover,
+html[data-theme="dark"] .filter-preset-btn:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
+}
+
+html[data-theme="dark"] .cat-ribbon-pill.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .module1-filter-control {
+  color: var(--color-dark);
+}
+
+html[data-theme="dark"] .module1-filter-control:focus {
+  background: var(--color-surface);
+}
+
+html[data-theme="dark"] .filter-group,
+html[data-theme="dark"] .job-item-footer {
+  border-color: var(--color-border);
+}
+
+html[data-theme="dark"] .job-item-cat-pill,
+html[data-theme="dark"] .job-item-action-link {
+  background: var(--color-primary-soft);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: var(--color-primary-light);
+}
+
+html[data-theme="dark"] .job-item-action-link:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .job-item-salary {
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+html[data-theme="dark"] .page-btn.active {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .job-quick-drawer {
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  box-shadow: var(--shadow-modal);
+}
+
+html[data-theme="dark"] .job-quick-foot {
+  background: var(--color-surface-elevated);
 }

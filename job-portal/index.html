@@ -7,14 +7,11 @@
   <link rel="icon" type="image/svg+xml" href="./assets/images/brand-logo.svg" />
   <meta name="description" content="Nền tảng tuyển dụng và tìm kiếm việc làm đa ngành nghề: Công nghệ thông tin, Marketing, Tài chính - Kế toán, Kinh doanh, Nhân sự và Logistics." />
 
-  <!-- Preconnect Google Fonts để tối ưu tốc độ tải trang -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Vector Icons (FontAwesome 6 — QTTK Rule #4) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- Nạp tệp Stylesheet nền tảng & linh kiện theo kiến trúc module -->
   <link rel="stylesheet" href="./assets/css/variables.css" />
   <link rel="stylesheet" href="./assets/css/base.css" />
   <link rel="stylesheet" href="./assets/css/components.css" />
@@ -22,36 +19,17 @@
 </head>
 <body>
 
-  <!-- =========================================================================
-       THÔNG TIN PHÂN CÔNG ĐỒ ÁN (CORE ARCHITECTURE & HOMEPAGE - TASK ASSIGNMENT)
-       -------------------------------------------------------------------------
-       Thành viên đảm nhiệm: TRẦN HỮU THÀNH (NHÓM TRƯỞNG / TECHNICAL ARCHITECT)
-       Mã số sinh viên (MSSV): 044206000003
-       Nhánh Git quản lý: main
-       Đơn vị: Nhóm 5 — Khoa Công Nghệ Thông Tin — Trường ĐH Giao Thông Vận Tải TP.HCM (UTH)
-       Học phần: Lập trình Website (Web Programming) — GVHD: ThS. Trần Thịnh Mạnh Đức
-       
-       PHẠM VI ĐẢM NHIỆM TRONG DỰ ÁN:
-       - Kiến trúc Hệ thống: Toàn bộ CSS Design System (variables.css, base.css, components.css)
-       - Tệp HTML: index.html (Trang chủ Sàn việc làm, Hero Search, Stats, Categories, Featured Jobs)
-       - Tệp CSS: assets/css/home.css (100% mã nguồn định kiểu trang chủ)
-       - Tệp JS: assets/js/main.js & assets/js/home.js (Sticky header, Toast, Bộ đếm số liệu, Search chuyển hướng)
-       - Cơ sở dữ liệu: database/ (schema.sql, seed_data.sql, init.sql) theo ProjectLTW - Schema.pdf
-       - Quy chuẩn thiết kế: Wireframe 5.1 (Bố cục Z-Pattern, Hero Banner & Tabs) trong QTTK.html
-       ========================================================================= -->
+  <!-- CORE ARCHITECTURE & HOMEPAGE - TASK ASSIGNMENT — TRẦN HỮU THÀNH (NHÓM TRƯỞNG / TECHNICAL ARCHITECT) (MSSV: 044206000003) — Nhóm 5 UTH -->
 
-  <!-- =========================================================================
-       1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER NAVBAR — Z-PATTERN)
-       ========================================================================= -->
+  <!-- Header -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <!-- Cụm Logo thương hiệu -->
+
       <a href="./index.html" class="header-brand" aria-label="Trang chủ JobPortal">
         <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
         <div class="brand-text">Job<span>Portal</span><span class="brand-badge">CAREER HUB</span></div>
       </a>
 
-      <!-- Menu điều hướng chính -->
       <nav class="header-nav" role="navigation" aria-label="Điều hướng chính">
         <a href="./index.html" class="nav-link active">Trang Chủ</a>
         <a href="./jobs.html" class="nav-link">Tìm Việc Làm</a>
@@ -59,7 +37,6 @@
         <a href="#employers" class="nav-link">Doanh Nghiệp</a>
       </nav>
 
-      <!-- Cụm nút hành động bên phải -->
       <div class="header-actions">
         <a href="./employer-dashboard.html" class="btn-employer-slug" title="Dành cho nhà tuyển dụng đăng tin">
           <i class="fa-regular fa-building" aria-hidden="true"></i>
@@ -68,7 +45,6 @@
         <a href="./auth.html?mode=login" class="btn btn-outline btn-sm">Đăng Nhập</a>
         <a href="./auth.html?mode=register" class="btn btn-accent btn-sm">Đăng Ký</a>
 
-        <!-- Nút mở Menu trên Mobile -->
         <button class="mobile-toggle-btn" type="button" aria-expanded="false" aria-label="Mở menu điều hướng">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -76,60 +52,127 @@
     </div>
   </header>
 
-  <!-- =========================================================================
-       NỘI DUNG CHÍNH (MAIN CONTENT)
-       ========================================================================= -->
+  <!-- Main content -->
   <main id="mainContent" class="main-content" role="main">
 
-    <!-- -----------------------------------------------------------------------
-         2. HERO SECTION & TRẠM ĐỊNH GIÁ NĂNG LỰC (ASYMMETRIC RADAR SIGNATURE — QTTK 5.1)
-         ----------------------------------------------------------------------- -->
+    <!-- Hero section -->
     <section class="hero-section" aria-labelledby="heroTitle">
+      <div class="hero-aurora" aria-hidden="true"></div>
+      <canvas class="career-constellation-canvas" aria-hidden="true"></canvas>
+      <div class="hero-skyline-wrap" aria-hidden="true">
+        <svg class="hero-skyline-svg" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroSkyBldgBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#090f1e" stop-opacity="0.72" />
+            </linearGradient>
+            <linearGradient id="heroSkyBldgFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#152852" stop-opacity="0.78" />
+              <stop offset="100%" stop-color="#080e1c" stop-opacity="0.96" />
+            </linearGradient>
+            <linearGradient id="heroTrailGradBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b82f6" stop-opacity="0" />
+              <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="heroTrailGradGreen" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0" />
+              <stop offset="50%" stop-color="#34d399" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <path class="skyline-trail" d="M-40 165 Q 360 55 760 125 T 1480 88" stroke="url(#heroTrailGradBlue)" stroke-width="1.8" stroke-linecap="round" />
+          <path class="skyline-trail skyline-trail--emerald" d="M1480 155 Q 1080 65 680 135 T -40 105" stroke="url(#heroTrailGradGreen)" stroke-width="1.5" stroke-linecap="round" />
+
+          <path d="M0 240 V172 H72 V142 H148 V182 H214 V118 H282 V164 H358 V130 H432 V178 H516 V136 H590 V168 H676 V110 H736 V154 H824 V126 H906 V174 H988 V138 H1064 V180 H1148 V116 H1228 V162 H1310 V132 H1384 V170 H1440 V240 Z" fill="url(#heroSkyBldgBack)" />
+
+          <path d="M0 240 V190 H48 V152 H112 V194 H168 V134 H228 V176 H298 V146 H356 V198 H420 V160 H486 V186 H548 V124 H598 V142 H624 V196 H690 V156 H764 V188 H842 V108 L866 84 L890 108 V182 H952 V148 H1022 V192 H1096 V134 H1164 V178 H1238 V150 H1302 V188 H1366 V142 H1440 V240 Z" fill="url(#heroSkyBldgFront)" stroke="rgba(147, 197, 253, 0.14)" stroke-width="1" />
+
+          <line x1="866" y1="68" x2="866" y2="84" stroke="rgba(52, 211, 153, 0.55)" stroke-width="1.5" />
+          <circle cx="866" cy="68" r="2.2" fill="#34d399" class="skyline-beacon" />
+          <line x1="573" y1="112" x2="573" y2="124" stroke="rgba(96, 165, 250, 0.45)" stroke-width="1.4" />
+          <circle cx="573" cy="112" r="2" fill="#60a5fa" class="skyline-beacon skyline-win--delay2" />
+
+          <g>
+            <rect class="skyline-win" x="64" y="166" width="6" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay1" x="82" y="166" width="6" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--emerald" x="64" y="180" width="6" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay2" x="184" y="148" width="7" height="4" rx="1" />
+            <rect class="skyline-win" x="200" y="148" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--emerald skyline-win--delay3" x="184" y="162" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay1" x="314" y="160" width="6" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay3" x="330" y="174" width="6" height="4" rx="1" />
+            <rect class="skyline-win" x="562" y="138" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--emerald skyline-win--delay1" x="578" y="138" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay2" x="562" y="152" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay3" x="706" y="170" width="6" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--emerald" x="722" y="170" width="6" height="4" rx="1" />
+            <rect class="skyline-win" x="854" y="118" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--emerald skyline-win--delay2" x="870" y="118" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay1" x="854" y="134" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay3" x="870" y="148" width="7" height="4" rx="1" />
+            <rect class="skyline-win" x="968" y="162" width="6" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--emerald skyline-win--delay1" x="984" y="174" width="6" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay2" x="1114" y="150" width="7" height="4" rx="1" />
+            <rect class="skyline-win" x="1132" y="150" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--emerald skyline-win--delay3" x="1114" y="164" width="7" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--delay1" x="1254" y="164" width="6" height="4" rx="1" />
+            <rect class="skyline-win" x="1384" y="158" width="6" height="4" rx="1" />
+            <rect class="skyline-win skyline-win--emerald skyline-win--delay2" x="1400" y="172" width="6" height="4" rx="1" />
+          </g>
+        </svg>
+      </div>
       <div class="container hero-content">
-        <!-- Phần tiêu đề chính Hero Banner tối giản, trực diện -->
+
         <div class="hero-center-header">
+          <span class="hero-live-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Cổng kết nối tuyển dụng xác thực doanh nghiệp</span>
+          </span>
+
           <h1 id="heroTitle" class="hero-title">
-            Tìm việc phù hợp. <span>Ứng tuyển nhanh gọn.</span>
+            <span class="hero-title-line">Chạm đúng cơ hội,</span>
+            <span class="hero-title-line">bứt phá sự nghiệp <span class="hero-rotator-wrap"><span class="hero-word-rotator" id="heroWordRotator" aria-live="polite"><span class="hero-rotator-word is-active">Công nghệ IT</span><span class="hero-rotator-word">Marketing</span><span class="hero-rotator-word">Tài chính</span><span class="hero-rotator-word">Logistics</span><span class="hero-rotator-word">Kinh doanh</span></span><svg class="hero-accent-underline" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="heroUnderlineGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#34d399" /><stop offset="100%" stop-color="#60a5fa" /></linearGradient></defs><path d="M3 10 Q 110 2 217 8" stroke="url(#heroUnderlineGrad)" stroke-width="3.2" stroke-linecap="round" fill="none" /></svg></span></span>
           </h1>
 
           <p class="hero-subtitle">
-            Khám phá hàng trăm vị trí đang tuyển từ các doanh nghiệp uy tín và theo dõi phản hồi ngay sau khi nộp hồ sơ.
+            Kết nối trực tiếp với doanh nghiệp đã xác thực MST — nộp CV một chạm từ kho hồ sơ và theo dõi tiến độ 4 bước minh bạch theo thời gian thực.
           </p>
 
-          <!-- 3 giá trị cốt lõi cho ứng viên -->
-          <div class="hero-trust-pills">
-            <div class="trust-pill">
-              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-              <span>Tin tuyển dụng đã kiểm duyệt</span>
+          <div class="hero-trust-strip" role="list" aria-label="Cam kết dịch vụ">
+            <div class="trust-item" role="listitem">
+              <i class="fa-solid fa-building-circle-check" aria-hidden="true"></i>
+              <span>Kiểm duyệt doanh nghiệp MST</span>
             </div>
-            <div class="trust-pill">
-              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-              <span>Nộp CV nhanh từ kho hồ sơ</span>
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item" role="listitem">
+              <i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+              <span>Kho CV PDF bảo mật</span>
             </div>
-            <div class="trust-pill">
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item" role="listitem">
               <i class="fa-solid fa-route" aria-hidden="true"></i>
-              <span>Theo dõi tiến độ xét duyệt 4 bước</span>
+              <span>Theo dõi phản hồi 4 bước</span>
             </div>
           </div>
         </div>
 
-        <!-- Khối tìm kiếm 4 trường (Keyword, Location, Category, Submit) + Instant Command Dropdown -->
         <div class="hero-search-wrapper">
           <form id="homeSearchForm" class="hero-search-box" role="search" aria-label="Tìm kiếm việc làm" autocomplete="off">
-            <!-- Trường 1: Từ khóa / Kỹ năng -->
+
             <div class="search-field">
               <span class="search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
-              <input 
-                type="text" 
-                id="searchKeyword" 
-                class="search-input" 
-                placeholder="Nhập chức danh, vị trí hoặc kỹ năng muốn tìm..." 
+              <input
+                type="text"
+                id="searchKeyword"
+                class="search-input"
+                placeholder="Nhập chức danh, vị trí hoặc kỹ năng muốn tìm..."
                 aria-label="Từ khóa tìm kiếm việc làm"
               />
-              <span class="search-cmd-hint" title="Nhấn phím / để tìm nhanh">[/]</span>
+              <span class="search-cmd-hint" title="Nhấn phím / để tìm nhanh">/</span>
             </div>
 
-            <!-- Trường 2: Tỉnh / Thành phố -->
             <div class="search-field">
               <span class="search-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
               <select id="searchLocation" class="search-select" aria-label="Chọn địa điểm làm việc">
@@ -144,7 +187,6 @@
               </select>
             </div>
 
-            <!-- Trường 3: Ngành nghề / Lĩnh vực -->
             <div class="search-field">
               <span class="search-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
               <select id="searchCategory" class="search-select" aria-label="Chọn ngành nghề">
@@ -168,24 +210,21 @@
               </select>
             </div>
 
-            <!-- Nút bấm hành động (Action Emerald Green theo QTTK) -->
             <button type="submit" class="btn btn-accent search-submit-btn">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
               <span>Tìm Việc Ngay</span>
             </button>
           </form>
 
-          <!-- Hộp gợi ý kết quả tức thì (Live Command Search Palette Dropdown) -->
           <div id="searchPreviewDropdown" class="search-preview-dropdown" aria-label="Gợi ý việc làm tức thì" hidden>
             <div class="search-preview-header">
-              <span><i class="fa-solid fa-terminal"></i> KẾT QUẢ KHỚP LỆNH TỨC THÌ (INSTANT COMMAND PALETTE)</span>
+              <span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Gợi ý việc làm phù hợp</span>
               <span class="search-preview-esc">Nhấn <kbd>ESC</kbd> để đóng</span>
             </div>
             <div id="searchPreviewList" class="search-preview-list"></div>
           </div>
         </div>
 
-        <!-- Từ khóa tìm kiếm phổ biến -->
         <div class="hero-popular-tags">
           <span>Từ khóa phổ biến:</span>
           <a href="./jobs.html?keyword=Marketing" class="hero-tag-link">Digital Marketing</a>
@@ -198,58 +237,51 @@
       </div>
     </section>
 
-    <!-- -----------------------------------------------------------------------
-         3. KHỐI CHỈ SỐ HỆ THỐNG THỜI GIAN THỰC (LIVE DATABASE TELEMETRY)
-         ----------------------------------------------------------------------- -->
+    <!-- Market telemetry -->
     <div class="stats-section-wrap" aria-label="Số liệu thực tế trên hệ thống">
       <div class="container">
         <div class="telemetry-strip">
-          <!-- Chỉ số 1: Tin tuyển dụng đang hoạt động -->
+
           <div class="telemetry-box">
             <div class="telemetry-header">
-              <span>ACTIVE OPENINGS</span>
-              <span class="pulse-indicator"><span class="pulse-dot"></span> LIVE</span>
+              <span>Vị trí tuyển dụng</span>
+              <span class="pulse-indicator"><span class="pulse-dot"></span> Đang mở</span>
             </div>
             <div id="statOpenJobs" class="telemetry-number stat-number" data-target="23">23</div>
-            <div class="telemetry-label">Việc Làm Đang Mở Tuyển</div>
+            <div class="telemetry-label">Việc làm đang mở tuyển</div>
           </div>
 
-          <!-- Chỉ số 2: Doanh nghiệp đối tác -->
           <div class="telemetry-box">
             <div class="telemetry-header">
-              <span>PARTNER COMPANIES</span>
-              <span class="telemetry-tag">VERIFIED</span>
+              <span>Doanh nghiệp</span>
+              <span class="telemetry-tag">Xác thực MST</span>
             </div>
             <div id="statCompanies" class="telemetry-number stat-number" data-target="16">16</div>
-            <div class="telemetry-label">Doanh Nghiệp Đối Tác</div>
+            <div class="telemetry-label">Đối tác tuyển dụng</div>
           </div>
 
-          <!-- Chỉ số 3: Mức lương trung bình từ dữ liệu tin đăng -->
           <div class="telemetry-box">
             <div class="telemetry-header">
-              <span>AVG SALARY</span>
-              <span class="telemetry-tag">REALTIME</span>
+              <span>Thu nhập bình quân</span>
+              <span class="telemetry-tag">Theo dữ liệu thật</span>
             </div>
             <div id="statAvgSalary" class="telemetry-number">17.8M</div>
-            <div class="telemetry-label">Lương Trung Bình Vị Trí Đang Mở</div>
+            <div class="telemetry-label">Mức lương trung bình vị trí</div>
           </div>
 
-          <!-- Chỉ số 4: Ứng viên đã đăng ký -->
           <div class="telemetry-box">
             <div class="telemetry-header">
-              <span>CANDIDATE POOL</span>
-              <span class="telemetry-tag">ACTIVE</span>
+              <span>Cộng đồng ứng viên</span>
+              <span class="telemetry-tag">Đang hoạt động</span>
             </div>
             <div id="statCandidates" class="telemetry-number stat-number" data-target="7">7</div>
-            <div class="telemetry-label">Ứng Viên Đã Tham Gia</div>
+            <div class="telemetry-label">Hồ sơ đã tham gia</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- -----------------------------------------------------------------------
-         4. DANH MỤC NGÀNH NGHỀ TRỌNG ĐIỂM (4 NGÀNH HOT NHẤT + XEM THÊM)
-         ----------------------------------------------------------------------- -->
+    <!-- Categories -->
     <section id="categories" class="section">
       <div class="container">
         <div class="section-header-bar">
@@ -264,8 +296,41 @@
         </div>
 
         <div class="categories-grid">
-          <div style="grid-column: 1 / -1; text-align: center; padding: 28px; color: var(--color-muted);">
-            <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Đang tải danh mục ngành nghề từ máy chủ...
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row">
+              <div class="skeleton-avatar"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+                <div class="skeleton-line lg"></div>
+                <div class="skeleton-line sm"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row">
+              <div class="skeleton-avatar"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+                <div class="skeleton-line lg"></div>
+                <div class="skeleton-line sm"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row">
+              <div class="skeleton-avatar"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+                <div class="skeleton-line lg"></div>
+                <div class="skeleton-line sm"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row">
+              <div class="skeleton-avatar"></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+                <div class="skeleton-line lg"></div>
+                <div class="skeleton-line sm"></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -278,10 +343,8 @@
       </div>
     </section>
 
-    <!-- -----------------------------------------------------------------------
-         5. VIỆC LÀM NỔI BẬT & TUYỂN GẤP (ENTERPRISE JOB GRID)
-         ----------------------------------------------------------------------- -->
-    <section id="featuredJobs" class="section" style="background-color: #ffffff; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <!-- Featured jobs -->
+    <section id="featuredJobs" class="section featured-jobs-section">
       <div class="container">
         <div class="section-header-bar" style="margin-bottom: 16px;">
           <div>
@@ -294,7 +357,6 @@
           </a>
         </div>
 
-        <!-- Thanh lọc nhóm ngành nghề sạch gọn đặt tách biệt ngay trên lưới thẻ -->
         <div class="jobs-filter-tabs" role="tablist" aria-label="Lọc nhóm việc làm">
           <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
           <button class="tab-btn" data-filter="business" role="tab" aria-selected="false">Kinh doanh &amp; Marketing</button>
@@ -304,14 +366,39 @@
           <button class="tab-btn" data-filter="intern" role="tab" aria-selected="false">Thực tập sinh</button>
         </div>
 
-        <!-- Lưới thẻ việc làm chuẩn Enterprise (Nạp 100% từ Database qua API) -->
         <div class="jobs-grid">
-          <div style="grid-column: 1 / -1; text-align: center; padding: 36px; color: var(--color-muted);">
-            <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Đang tải danh sách việc làm từ cơ sở dữ liệu...
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+            <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+            <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+            <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+            <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+            <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+            <div class="skeleton-line"></div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+            <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+            <div class="skeleton-line"></div>
           </div>
         </div>
 
-        <!-- Nút dẫn sang trang Tra cứu đầy đủ (Module 1) -->
         <div class="jobs-cta-center">
           <a href="./jobs.html" class="btn btn-primary btn-lg">
             <span id="allJobsCtaLabel">Xem Tất Cả Việc Làm Đang Mở</span>
@@ -321,13 +408,7 @@
       </div>
     </section>
 
-    <!-- -----------------------------------------------------------------------
-         6. QUY TRÌNH ỨNG TUYỂN & CAM KẾT DỊCH VỤ (ĐÁP ỨNG QUY TẮC #9 UX TRONG QTTK)
-         Ghi chú kỹ thuật (QTTK Compliance):
-         - Hỗ trợ kiểm tra định dạng CV PDF tối đa 5MB và bảo mật thông tin cá nhân ứng viên.
-         - Trực quan hóa tiến trình tuyển dụng 4 bước (Đã nộp -> Đã xem -> Phỏng vấn -> Kết quả).
-         - Đảm bảo điều hướng liền mạch, không có trang ngõ cụt (Zero Dead-End).
-         ----------------------------------------------------------------------- -->
+    <!-- Application workflow -->
     <section class="section features-section">
       <div class="container">
         <div class="section-header-bar">
@@ -338,7 +419,7 @@
         </div>
 
         <div class="features-grid">
-          <!-- Tính năng 1: Bảo mật hồ sơ PDF -->
+
           <div class="feature-box">
             <div class="feature-icon-wrap" aria-hidden="true"><i class="fa-solid fa-file-shield"></i></div>
             <h3 class="feature-title">Bảo mật hồ sơ &amp; kho CV</h3>
@@ -347,7 +428,6 @@
             </p>
           </div>
 
-          <!-- Tính năng 2: Theo dõi tiến trình 4 bước -->
           <div class="feature-box">
             <div class="feature-icon-wrap" aria-hidden="true"><i class="fa-solid fa-list-check"></i></div>
             <h3 class="feature-title">Theo dõi tiến độ 4 bước</h3>
@@ -356,7 +436,6 @@
             </p>
           </div>
 
-          <!-- Tính năng 3: Thông tin xác thực -->
           <div class="feature-box">
             <div class="feature-icon-wrap" aria-hidden="true"><i class="fa-solid fa-building-circle-check"></i></div>
             <h3 class="feature-title">Doanh nghiệp xác thực MST</h3>
@@ -368,9 +447,7 @@
       </div>
     </section>
 
-    <!-- -----------------------------------------------------------------------
-         7. ĐỐI TÁC DOANH NGHIỆP HÀNG ĐẦU (TOP EMPLOYERS — RULE #3 WHITE SURFACE)
-         ----------------------------------------------------------------------- -->
+    <!-- Top employers -->
     <section id="employers" class="section">
       <div class="container">
         <div class="section-header-bar">
@@ -385,16 +462,17 @@
         </div>
 
         <div class="employers-grid">
-          <div style="grid-column: 1 / -1; text-align: center; padding: 24px; color: var(--color-muted);">
-            <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Đang tải doanh nghiệp nổi bật từ máy chủ...
-          </div>
+          <div class="skeleton-card" aria-hidden="true" style="align-items:center;"><div class="skeleton-avatar" style="width:60px;height:60px;"></div><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div>
+          <div class="skeleton-card" aria-hidden="true" style="align-items:center;"><div class="skeleton-avatar" style="width:60px;height:60px;"></div><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div>
+          <div class="skeleton-card" aria-hidden="true" style="align-items:center;"><div class="skeleton-avatar" style="width:60px;height:60px;"></div><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div>
+          <div class="skeleton-card" aria-hidden="true" style="align-items:center;"><div class="skeleton-avatar" style="width:60px;height:60px;"></div><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div>
+          <div class="skeleton-card" aria-hidden="true" style="align-items:center;"><div class="skeleton-avatar" style="width:60px;height:60px;"></div><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div>
+          <div class="skeleton-card" aria-hidden="true" style="align-items:center;"><div class="skeleton-avatar" style="width:60px;height:60px;"></div><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div>
         </div>
       </div>
     </section>
 
-    <!-- -----------------------------------------------------------------------
-         8. BANNER KÊU GỌI HÀNH ĐỘNG DOANH NGHIỆP (CTA BANNER)
-         ----------------------------------------------------------------------- -->
+    <!-- Employer CTA banner -->
     <section class="section" style="padding-top: 0;">
       <div class="container">
         <div class="cta-banner">
@@ -417,15 +495,12 @@
       </div>
     </section>
 
-    <!-- -----------------------------------------------------------------------
-         9. ĐỘI NGŨ PHÁT TRIỂN NHÓM 5 (TRUY CẬP PORTFOLIO TỪNG THÀNH VIÊN)
-         ----------------------------------------------------------------------- -->
+    <!-- Team portfolios -->
     <section id="teamMembers" class="section team-section" aria-labelledby="teamSectionTitle">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header-bar">
           <div>
-            <span class="section-kicker"><i class="fa-solid fa-terminal"></i> // SEC_05 // TEAM_PORTFOLIOS</span>
-            <h2 id="teamSectionTitle" class="section-title">Đội Ngũ Phát Triển Dự Án</h2>
+            <h2 id="teamSectionTitle" class="section-title">Đội ngũ phát triển dự án</h2>
             <p class="section-desc">Nhấp vào từng thành viên để xem trang Portfolio cá nhân và phân hệ phụ trách trong đồ án JobPortal.</p>
           </div>
         </div>
@@ -520,16 +595,14 @@
 
   </main>
 
-  <!-- =========================================================================
-       9. CHÂN TRANG SITEMAP TOÀN DIỆN (SITE FOOTER — CHUẨN ZERO DEAD-END)
-       ========================================================================= -->
+  <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
-        <!-- Cột 1: Thông tin thương hiệu & Dự án Nhóm 5 -->
+
         <div>
           <div class="header-brand" style="margin-bottom: var(--space-16); color: #ffffff;">
-            <div class="brand-icon" style="background:#1e40af;"><i class="fa-solid fa-briefcase"></i></div>
+            <div class="brand-icon" aria-hidden="true"></div>
             <div class="brand-text" style="color:#ffffff;">Job<span style="color:#60a5fa;">Portal</span></div>
           </div>
           <p style="font-size: var(--text-small); color: #94a3b8; line-height: 1.6; margin-bottom: var(--space-16);">
@@ -540,7 +613,6 @@
           </p>
         </div>
 
-        <!-- Cột 2: Dành Cho Ứng Viên -->
         <div>
           <h4 class="footer-col-title">Dành Cho Ứng Viên</h4>
           <ul class="footer-links">
@@ -552,7 +624,6 @@
           </ul>
         </div>
 
-        <!-- Cột 3: Dành Cho Doanh Nghiệp -->
         <div>
           <h4 class="footer-col-title">Dành Cho Doanh Nghiệp</h4>
           <ul class="footer-links">
@@ -564,7 +635,6 @@
           </ul>
         </div>
 
-        <!-- Cột 4: Đăng Ký Nhận Bản Tin Việc Làm -->
         <div>
           <h4 class="footer-col-title">Đăng Ký Nhận Tin Tuyển Dụng</h4>
           <p class="footer-newsletter-p">Nhận thông báo việc làm mới nhất phù hợp với ngành học của bạn mỗi sáng Thứ Hai.</p>
@@ -575,7 +645,6 @@
         </div>
       </div>
 
-      <!-- Thanh bản quyền đáy trang & Liên kết quay lại Hub -->
       <div class="footer-bottom">
         <div>
           <p>© 2026 Nhóm 5 — Đồ án Lập trình Website (Web Programming). GVHD: ThS. Trần Thịnh Mạnh Đức.</p>
@@ -590,7 +659,6 @@
     </div>
   </footer>
 
-  <!-- Nạp tệp kịch bản JavaScript điều khiển -->
   <script src="./assets/js/main.js"></script>
   <script src="./assets/js/home.js"></script>
   <script src="./assets/js/account-nav.js"></script>

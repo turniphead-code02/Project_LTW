@@ -1,10 +1,8 @@
 /**
- * ============================================================================
  * MODULE 1: TÌM KIẾM, LỌC ĐA TIÊU CHÍ & DANH SÁCH VIỆC LÀM
  * Thành viên: NGUYỄN LÊ GIA HÂN | MSSV: 052305001614
  * File: job-portal/assets/js/jobs.js
  * API: GET /api/v1/jobs/filters và GET /api/v1/jobs
- * ============================================================================
  */
 
 document.addEventListener('DOMContentLoaded', () => {

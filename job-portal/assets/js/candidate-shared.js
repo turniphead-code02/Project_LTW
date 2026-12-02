@@ -1,12 +1,10 @@
 /**
- * ============================================================================
  * TIỆN ÍCH DÙNG CHUNG CHO PHÂN HỆ ỨNG VIÊN (CANDIDATE SHARED UI & SECURITY)
  * - escapeHtml: Chống XSS khi render dữ liệu vào innerHTML
  * - resolveLogoUrl: Chuẩn hóa đường dẫn logo doanh nghiệp
  * - hydrateHeader: Đồng bộ tên & avatar người dùng
  * - openConfirm: Điều khiển modal xác nhận #candidateConfirmModal
  * - openSecurePdf: Mở/tải tệp CV qua header Authorization (không lộ JWT trên URL)
- * ============================================================================
  */
 (function (global) {
   'use strict';

@@ -1,11 +1,8 @@
 /**
- * ============================================================================
  * MODULE 2: CHI TIẾT VIỆC LÀM & NỘP ĐƠN ỨNG TUYỂN (IMMUTABLE SNAPSHOT)
  * Thành viên phụ trách: HỒ TRÚC GIA HÂN (MSSV: 079306008116)
- * Nhánh Git: module_2_HoTrucGiaHan
  * Bảng CSDL sử dụng: jobs, companies, locations, categories, job_skills, skills, applications, resumes
  * Giao diện kết nối: job-portal/job-detail.html & job-portal/assets/js/job-detail.js
- * ============================================================================
  */
 
 const path = require('path');

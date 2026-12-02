@@ -1,9 +1,7 @@
 /**
- * ============================================================================
  * BỘ KHÁCH GỌI REST API DÙNG CHUNG CHO FRONTEND (SHARED API CLIENT)
  * Thành viên phụ trách Core: TRẦN HỮU THÀNH (MSSV: 044206000003 - Nhóm trưởng)
  * Dùng chung cho cả 5 Module để gọi Backend Express (/api/v1/...)
- * ============================================================================
  */
 
 (function () {

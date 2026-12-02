@@ -7,53 +7,32 @@
 
     <title>Hồ Sơ Ứng Viên &amp; Bảng Điều Khiển — JobPortal</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- CSS dùng chung của hệ thống -->
     <link rel="stylesheet" href="./assets/css/variables.css">
     <link rel="stylesheet" href="./assets/css/base.css">
     <link rel="stylesheet" href="./assets/css/components.css">
     <link rel="stylesheet" href="./assets/css/toast.css">
 
-    <!-- CSS riêng Module 3 của Nguyễn Phú Quang -->
     <link rel="stylesheet" href="./assets/css/candidate.css">
 
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="candidate-page-body">
 
-    <!-- =========================================================================
-         THÔNG TIN PHÂN CÔNG ĐỒ ÁN (MODULE 3 - TASK ASSIGNMENT)
-         -------------------------------------------------------------------------
-         Thành viên đảm nhiệm: NGUYỄN PHÚ QUANG
-         Mã số sinh viên (MSSV): 036206029474
-         Nhánh Git phát triển: nguyen_quang (Đã merge vào main)
-         Đơn vị: Nhóm 5 — Khoa Công Nghệ Thông Tin — Trường ĐH Giao Thông Vận Tải TP.HCM (UTH)
-         Học phần: Lập trình Website (Web Programming) — GVHD: ThS. Trần Thịnh Mạnh Đức
-         
-         PHẠM VI ĐẢM NHIỆM:
-         - Tệp HTML: candidate-dashboard.html (Quản lý hồ sơ cá nhân, học vấn, kỹ năng, tải lên CV mặc định, liên kết Portfolio/GitHub)
-         - Tệp CSS: assets/css/candidate.css (100% định kiểu phân hệ ứng viên & stepper)
-         - Tệp JS: assets/js/candidate.js (Logic hoàn thiện hồ sơ, CRUD học vấn/kỹ năng/CV, stepper 4 bước)
-         - Quy chuẩn thiết kế: Wireframe Mục 5.4 Phân Hệ Ứng Viên (Candidate Dashboard & Stepper) trong QTTK.html
-         ========================================================================= -->
+    <!-- MODULE 3 — NGUYỄN PHÚ QUANG (MSSV: 036206029474) — Nhóm 5 UTH -->
 
-    <!-- =========================================================================
-         1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER NAVBAR — ĐỒNG BỘ TOÀN DỰ ÁN)
-         ========================================================================= -->
+    <!-- Header -->
     <header class="site-header" role="banner">
         <div class="container header-inner">
-            <!-- Cụm Logo thương hiệu JobPortal UTH -->
+
             <a href="./index.html" class="header-brand" aria-label="Trang chủ JobPortal">
                 <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
                 <div class="brand-text">Job<span>Portal</span><span class="brand-badge">CAREER HUB</span></div>
             </a>
 
-            <!-- Menu điều hướng chính -->
             <nav class="header-nav" id="headerNav" role="navigation" aria-label="Điều hướng chính">
                 <a href="./index.html" class="nav-link">Trang Chủ</a>
                 <a href="./jobs.html" class="nav-link">Tìm Việc Làm</a>
@@ -61,7 +40,6 @@
                 <a href="./index.html#employers" class="nav-link">Doanh Nghiệp</a>
             </nav>
 
-            <!-- Cụm thông tin tài khoản bên phải -->
             <div class="header-actions">
                 <a href="./employer-dashboard.html" class="btn-employer-slug" title="Dành cho nhà tuyển dụng đăng tin">
                     <i class="fa-regular fa-building" aria-hidden="true"></i>
@@ -73,7 +51,6 @@
                     <span id="headerUserName" style="font-size: 0.875rem; font-weight: 600; color: var(--color-dark);">Ứng viên</span>
                 </div>
 
-                <!-- Nút menu mobile -->
                 <button class="mobile-toggle-btn"
                         id="mobileMenuBtn"
                         type="button"
@@ -86,13 +63,10 @@
         </div>
     </header>
 
-
-    <!-- =========================================================================
-         2. BỐ CỤC PHÂN HỆ ỨNG VIÊN (CANDIDATE DASHBOARD LAYOUT)
-         ========================================================================= -->
+    <!-- Candidate portal layout -->
     <div class="candidate-layout">
 
-        <!-- ==================== SIDEBAR TRÁI ĐIỀU HƯỚNG TABS ==================== -->
+        <!-- Sidebar navigation -->
         <aside class="candidate-sidebar" aria-label="Menu quản trị ứng viên">
 
             <div class="sidebar-profile">
@@ -103,7 +77,6 @@
                 </span>
             </div>
 
-            <!-- Menu các phân hệ chuyển Tab -->
             <nav class="sidebar-menu" aria-label="Menu chức năng ứng viên">
                 <a href="./candidate-dashboard.html"
                    class="sidebar-link active"
@@ -146,23 +119,16 @@
 
         </aside>
 
-
-        <!-- ==================== VÙNG NỘI DUNG CHÍNH (MAIN PANELS) ==================== -->
+        <!-- Main content -->
         <main class="candidate-main" id="mainContent" role="main">
 
-            <!-- Tiêu đề trang -->
             <div class="page-heading">
                 <h1>Hồ sơ cá nhân &amp; Kho CV</h1>
                 <p>Quản lý thông tin hồ sơ, học vấn, kỹ năng, CV và các liên kết chuyên môn của bạn.</p>
             </div>
 
-
-            <!-- =================================================================
-                 TAB 1: HỒ SƠ CÁ NHÂN (QUẢN LÝ HỒ SƠ, HỌC VẤN, KỸ NĂNG, CV, LINKS)
-                 ================================================================= -->
             <div id="tab-profile" class="tab-content-panel active">
 
-                <!-- ========== 1. THẺ ĐỘ HOÀN THIỆN HỒ SƠ ========== -->
                 <section class="dashboard-card completion-card" aria-label="Độ hoàn thiện hồ sơ">
                     <div class="completion-info">
                         <h2>Độ hoàn thiện hồ sơ ứng viên</h2>
@@ -186,14 +152,10 @@
                     </div>
                 </section>
 
-
-                <!-- ========== 2. BỐ CỤC LƯỚI NỘI DUNG 2 CỘT ========== -->
                 <div class="dashboard-grid">
 
-                    <!-- CỘT TRÁI (HỌ TÊN, THÔNG TIN, HỌC VẤN, KỸ NĂNG) -->
                     <div class="dashboard-column">
 
-                        <!-- KHỐI 1: THÔNG TIN CÁ NHÂN -->
                         <section class="dashboard-card" id="personalInfoSection" aria-labelledby="headingPersonalInfo">
                             <div class="card-heading">
                                 <h2 id="headingPersonalInfo">
@@ -266,8 +228,6 @@
                             </form>
                         </section>
 
-
-                        <!-- KHỐI 2: HỌC VẤN -->
                         <section class="dashboard-card" id="educationSection" aria-labelledby="headingEducation">
                             <div class="card-heading">
                                 <h2 id="headingEducation">
@@ -280,10 +240,8 @@
                                 </button>
                             </div>
 
-                            <!-- Danh sách trường học do JS render -->
                             <div class="education-list" id="educationList"></div>
 
-                            <!-- Form thêm trường học -->
                             <form id="educationForm" hidden style="background: var(--color-bg-page); padding: 16px; border-radius: 8px; border: 1px solid var(--color-border); margin-top: 10px;">
                                 <div class="form-group">
                                     <label for="schoolName">Tên trường học / Cơ sở đào tạo <span class="required">*</span></label>
@@ -317,8 +275,6 @@
                             </form>
                         </section>
 
-
-                        <!-- KHỐI 3: KỸ NĂNG CHUYÊN MÔN -->
                         <section class="dashboard-card" id="skillsSection" aria-labelledby="headingSkills">
                             <div class="card-heading">
                                 <h2 id="headingSkills">
@@ -339,17 +295,13 @@
                                 </button>
                             </form>
 
-                            <!-- Danh sách thẻ kỹ năng do JS render -->
                             <div class="skills-list" id="skillsList" aria-live="polite"></div>
                         </section>
 
                     </div>
 
-
-                    <!-- CỘT PHẢI (KHO CV, LIÊN KẾT PORTFOLIO / GITHUB) -->
                     <div class="dashboard-column">
 
-                        <!-- KHỐI 4: QUẢN LÝ KHO CV & TẢI LÊN CV MẶC ĐỊNH -->
                         <section class="dashboard-card" id="resumeSection" aria-labelledby="headingResumes">
                             <div class="card-heading">
                                 <h2 id="headingResumes">
@@ -362,10 +314,8 @@
                                 CV được đánh dấu <strong>CV Mặc Định</strong> sẽ được tự động đính kèm khi bạn ứng tuyển nhanh trên JobPortal.
                             </p>
 
-                            <!-- Danh sách CV do JS render -->
                             <div class="resume-list" id="resumeList"></div>
 
-                            <!-- Khối tải lên CV định dạng PDF <= 5MB -->
                             <div class="resume-upload" role="button" tabindex="0" aria-label="Tải lên tệp CV PDF mới">
                                 <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
                                 <h3>Tải lên CV Mới (PDF)</h3>
@@ -385,8 +335,6 @@
                             </div>
                         </section>
 
-
-                        <!-- KHỐI 5: LIÊN KẾT CÁ NHÂN (PORTFOLIO & GITHUB) -->
                         <section class="dashboard-card" id="socialLinksSection" aria-labelledby="headingSocialLinks">
                             <div class="card-heading">
                                 <h2 id="headingSocialLinks">
@@ -453,11 +401,6 @@
 
             </div>
 
-
-            <!-- =================================================================
-                 TAB 2: THEO DÕI ĐƠN ỨNG TUYỂN & PROGRESS STEPPER 4 BƯỚC
-                 (ĐẶC TẢ WIREFRAME 5.4 & QUY TẮC #9 UX TRONG QTTK.HTML)
-                 ================================================================= -->
             <div id="tab-applications" class="tab-content-panel">
                 <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 20px; margin-bottom: 20px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -476,14 +419,10 @@
                     </div>
                 </div>
 
-                <!-- Danh sách đơn ứng tuyển do JS render -->
                 <div id="applicationsContainer"></div>
             </div>
 
-
-            <!-- =================================================================
-                 TAB 3: DANH SÁCH VIỆC LÀM ĐÃ LƯU (SAVED JOBS)
-                 ================================================================= -->
+            <!-- Main list -->
             <div id="tab-saved" class="tab-content-panel">
                 <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 20px; margin-bottom: 20px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -502,7 +441,7 @@
                     </div>
                 </div>
 
-                <!-- Danh sách việc làm đã lưu do JS render -->
+                <!-- Main list -->
                 <div id="savedJobsContainer"></div>
             </div>
 
@@ -510,10 +449,6 @@
 
     </div>
 
-
-    <!-- =========================================================================
-         3. HỘP THOẠI XÁC NHẬN & TOAST THÔNG BÁO DÙNG CHUNG
-         ========================================================================= -->
     <div id="candidateConfirmModal" class="candidate-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="candConfirmTitle">
         <div class="candidate-modal-card" style="max-width: 430px;">
             <div class="modal-header-row">
@@ -530,10 +465,6 @@
 
     <div id="toastContainer" class="toast-container" role="status" aria-live="polite"></div>
 
-
-    <!-- =========================================================================
-         4. JAVASCRIPT LOGIC
-         ========================================================================= -->
     <script src="./assets/js/main.js"></script>
     <script src="./assets/js/toast.js"></script>
     <script src="./assets/js/api.js"></script>

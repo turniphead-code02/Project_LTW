@@ -4,16 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tra Cứu &amp; Lọc Việc Làm Đa Ngành — JobPortal</title>
-  <meta name="description" content="Trang tra cứu, lọc và tìm kiếm việc làm công nghệ thông tin đa tiêu chí. Thiết kế theo tiêu chuẩn Wireframe 5.2 Mô thức Sidebar Layout trong QTTK.html - Nguyễn Lê Gia Hân (MSSV: 083306010188)." />
+  <meta name="description" content="Trang tra cứu, lọc và tìm kiếm việc làm đa ngành theo địa điểm, mức lương và kỹ năng trên JobPortal." />
 
-  <!-- Preconnect Google Fonts để tối ưu tốc độ tải trang -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Vector Icons (FontAwesome 6 — QTTK Rule #4) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
-  <!-- Nạp tệp Stylesheet nền tảng & linh kiện theo kiến trúc module -->
   <link rel="stylesheet" href="./assets/css/variables.css" />
   <link rel="stylesheet" href="./assets/css/base.css" />
   <link rel="stylesheet" href="./assets/css/components.css" />
@@ -21,35 +18,17 @@
 </head>
 <body>
 
-  <!-- =========================================================================
-       THÔNG TIN PHÂN CÔNG ĐỒ ÁN (MODULE 1 - TASK ASSIGNMENT)
-       -------------------------------------------------------------------------
-       Thành viên đảm nhiệm: NGUYỄN LÊ GIA HÂN
-       Mã số sinh viên (MSSV): 083306010188
-       Nhánh Git quản lý: le_han
-       Đơn vị: Nhóm 5 — Khoa Công Nghệ Thông Tin — Trường ĐH Giao Thông Vận Tải TP.HCM (UTH)
-       Học phần: Lập trình Website (Web Programming) — GVHD: ThS. Trần Thịnh Mạnh Đức
-       
-       PHẠM VI ĐẢM NHIỆM TRONG DỰ ÁN:
-       - Tệp HTML: jobs.html (Toàn bộ phân hệ Tìm kiếm & Lọc từ dòng 60 đến 380)
-       - Tệp CSS: assets/css/jobs.css (100% mã nguồn định kiểu trang tra cứu việc làm)
-       - Tệp JS: assets/js/jobs.js (100% bộ máy lọc dữ liệu thời gian thực & phân trang)
-       - Quy chuẩn thiết kế: Wireframe 5.2 (Mô thức Sidebar Layout 280px : 1fr) và
-         Quy tắc thích ứng di động 5.7 (Off-canvas Drawer & Backdrop) trong QTTK.html
-       ========================================================================= -->
+  <!-- MODULE 1 — NGUYỄN LÊ GIA HÂN (MSSV: 083306010188) — Nhóm 5 UTH -->
 
-  <!-- =========================================================================
-       1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY HEADER NAVBAR — DÙNG CHUNG TOÀN HỆ THỐNG)
-       ========================================================================= -->
+  <!-- Header -->
   <header class="site-header" role="banner">
     <div class="container header-inner">
-      <!-- Cụm Logo thương hiệu -->
+
       <a href="./index.html" class="header-brand" aria-label="Trang chủ JobPortal">
         <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
         <div class="brand-text">Job<span>Portal</span><span class="brand-badge">CAREER HUB</span></div>
       </a>
 
-      <!-- Menu điều hướng chính (Kích hoạt tab Tìm Việc Làm) -->
       <nav class="header-nav" role="navigation" aria-label="Điều hướng chính">
         <a href="./index.html" class="nav-link">Trang Chủ</a>
         <a href="./jobs.html" class="nav-link active">Tìm Việc Làm</a>
@@ -57,7 +36,6 @@
         <a href="./index.html#employers" class="nav-link">Doanh Nghiệp</a>
       </nav>
 
-      <!-- Cụm nút hành động bên phải -->
       <div class="header-actions">
         <a href="./employer-dashboard.html" class="btn-employer-slug" title="Dành cho nhà tuyển dụng đăng tin">
           <i class="fa-regular fa-building" aria-hidden="true"></i>
@@ -66,7 +44,6 @@
         <a href="./auth.html?mode=login" class="btn btn-outline btn-sm">Đăng Nhập</a>
         <a href="./auth.html?mode=register" class="btn btn-accent btn-sm">Đăng Ký</a>
 
-        <!-- Nút mở Menu trên Mobile -->
         <button class="mobile-toggle-btn" type="button" aria-expanded="false" aria-label="Mở menu điều hướng">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -74,28 +51,24 @@
     </div>
   </header>
 
-  <!-- =========================================================================
-       >>> BẮT ĐẦU PHẠM VI CODE DO NGUYỄN LÊ GIA HÂN (083306010188) ĐẢM NHIỆM >>>
-       2. THANH BREADCRUMB & KHỐI TÌM KIẾM NHANH (TOP BAR STRIP)
-       ========================================================================= -->
+  <!-- Search header -->
   <div class="jobs-page-header">
     <div class="container">
-      <!-- Breadcrumbs dẫn hướng -->
+
       <nav class="breadcrumbs" aria-label="Đường dẫn trang">
         <a href="./index.html">Trang Chủ</a>
         <span class="breadcrumbs-sep">/</span>
         <span class="breadcrumbs-current" aria-current="page">Tìm Kiếm Việc Làm Đa Ngành</span>
       </nav>
 
-      <!-- Khối tìm kiếm nhanh ở đầu trang -->
       <form class="jobs-search-strip" id="topSearchForm" role="search" onsubmit="event.preventDefault();">
         <div class="search-strip-input-wrap">
           <span style="font-size: 1rem; color: var(--color-muted);" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
-          <input 
-            type="text" 
-            id="topSearchInput" 
-            class="search-strip-input" 
-            placeholder="Tìm theo chức danh, kỹ năng (vd: Digital Marketing, Kế toán, Sales B2B, Logistics, Node.js...)" 
+          <input
+            type="text"
+            id="topSearchInput"
+            class="search-strip-input"
+            placeholder="Tìm theo chức danh, kỹ năng (vd: Digital Marketing, Kế toán, Sales B2B, Logistics, Node.js...)"
             aria-label="Từ khóa tìm kiếm việc làm"
           />
         </div>
@@ -110,23 +83,19 @@
         </button>
       </form>
 
-      <!-- Thanh chọn nhanh ngành nghề trực quan (đồng bộ 2 chiều với bộ lọc Sidebar) -->
+      <!-- Sidebar navigation -->
       <div class="jobs-category-ribbon" id="jobsCategoryRibbon" aria-label="Lọc nhanh theo ngành nghề">
-        <!-- Render động từ danh sách ngành nghề qua jobs.js -->
+
       </div>
     </div>
   </div>
 
-  <!-- =========================================================================
-       3. BỐ CỤC CHÍNH 2 CỘT (SIDEBAR LAYOUT: 280PX : 1FR — WIREFRAME 5.2 QTTK)
-       ========================================================================= -->
+  <!-- Jobs layout -->
   <main id="mainContent" class="main-content" role="main">
     <div class="container">
       <div class="jobs-layout-grid" id="jobsMainLayout">
 
-        <!-- -------------------------------------------------------------------
-             CỘT TRÁI: BỘ LỌC ĐA TIÊU CHÍ (SIDEBAR MULTI-CRITERIA FILTERS)
-             ------------------------------------------------------------------- -->
+        <!-- Filter sidebar -->
         <aside class="jobs-filter-sidebar" id="jobsFilterSidebar" aria-label="Bộ lọc tìm kiếm việc làm">
           <div class="sidebar-header">
             <div class="sidebar-title">
@@ -221,25 +190,21 @@
           </button>
         </aside>
 
-        <!-- -------------------------------------------------------------------
-             CỘT PHẢI: KẾT QUẢ TÌM KIẾM & PHÂN TRANG (RESULTS & PAGINATION)
-             ------------------------------------------------------------------- -->
+        <!-- Results column -->
         <section class="jobs-results-container" aria-label="Kết quả tìm kiếm việc làm">
 
-          <!-- Thanh điều khiển kết quả: Đếm số lượng, Sắp xếp & Nút mở lọc trên mobile -->
           <div class="results-control-bar">
             <div class="results-count-text">
               Tìm thấy <strong id="resultsCount">12</strong> việc làm phù hợp
             </div>
 
             <div style="display: flex; align-items: center; gap: 12px;">
-              <!-- Nút mở drawer bộ lọc trên mobile -->
+
               <button type="button" id="btnMobileFilter" class="btn-mobile-filter" aria-label="Mở bảng bộ lọc tìm kiếm">
                 <i class="fa-solid fa-sliders" aria-hidden="true"></i>
                 <span>Bộ Lọc</span>
               </button>
 
-              <!-- Dropdown sắp xếp theo tiêu chí -->
               <div class="results-sort-group">
                 <label for="sortSelect" class="sort-label">Sắp xếp theo:</label>
                 <select id="sortSelect" class="sort-select" aria-label="Sắp xếp việc làm">
@@ -250,19 +215,30 @@
             </div>
           </div>
 
-          <!-- Thanh hiển thị các tiêu chí lọc đang được kích hoạt (Active Chips) -->
           <div class="active-chips-bar" id="activeChipsBar" style="display: none;" role="region" aria-label="Các bộ lọc đang áp dụng">
-            <!-- Render động qua JavaScript -->
+
           </div>
 
-          <!-- Danh sách thẻ việc làm (Hydrated & Filtered qua JavaScript) -->
           <p id="jobsLoading" class="module1-status" role="status" hidden>Đang tải danh sách việc làm...</p>
           <p id="jobsErrorNotice" class="module1-status module1-status-error" role="status" hidden></p>
           <div class="jobs-list" id="jobsListContainer" role="feed" aria-busy="false">
-            <!-- Thẻ việc làm sẽ được render động theo Wireframe 5.2 -->
+            <div class="skeleton-card" aria-hidden="true">
+              <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+              <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+              <div class="skeleton-line"></div>
+            </div>
+            <div class="skeleton-card" aria-hidden="true">
+              <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+              <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+              <div class="skeleton-line"></div>
+            </div>
+            <div class="skeleton-card" aria-hidden="true">
+              <div class="skeleton-row"><div class="skeleton-avatar"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="skeleton-line lg"></div><div class="skeleton-line sm"></div></div></div>
+              <div class="skeleton-pills"><div class="skeleton-pill"></div><div class="skeleton-pill"></div><div class="skeleton-pill"></div></div>
+              <div class="skeleton-line"></div>
+            </div>
           </div>
 
-          <!-- Khối trạng thái rỗng khi không có kết quả (Empty State) -->
           <div class="empty-state-box" id="emptyStateBox" role="status">
             <div class="empty-state-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></div>
             <h3 class="empty-state-title">Không Tìm Thấy Việc Làm Phù Hợp</h3>
@@ -274,9 +250,8 @@
             </button>
           </div>
 
-          <!-- Phân trang danh sách (Pagination Component chuẩn Wireframe 5.2) -->
           <nav class="pagination-wrap" id="paginationWrap" aria-label="Phân trang việc làm">
-            <!-- Sinh nút « Trước | 1 | 2 | 3 | Sau » qua JavaScript -->
+
           </nav>
 
         </section>
@@ -285,10 +260,10 @@
     </div>
   </main>
 
-  <!-- Lớp phủ mờ Backdrop cho Sidebar Drawer trên Mobile (< 1024px) -->
+  <!-- Sidebar navigation -->
   <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
-  <!-- Ngăn kéo Xem nhanh JD (Quick Preview Drawer kiểu ITViec) -->
+  <!-- Quick JD preview drawer -->
   <div class="job-quick-backdrop" id="jobQuickBackdrop" aria-hidden="true"></div>
   <aside class="job-quick-drawer" id="jobQuickDrawer" role="dialog" aria-modal="true" aria-labelledby="quickDrawerTitle" hidden>
     <div class="job-quick-head">
@@ -306,18 +281,11 @@
     </div>
   </aside>
 
-  <!-- =========================================================================
-       <<< KẾT THÚC PHẠM VI CODE DO NGUYỄN LÊ GIA HÂN (083306010188
-      ) ĐẢM NHIỆM <<<
-       ========================================================================= -->
-
-  <!-- =========================================================================
-       4. CHÂN TRANG SITEMAP TOÀN DIỆN (SITE FOOTER — CHUẨN ZERO DEAD-END)
-       ========================================================================= -->
+  <!-- Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
-        <!-- Cột 1: Thông tin thương hiệu & Dự án Nhóm 5 -->
+
         <div>
           <div class="header-brand" style="margin-bottom: var(--space-16); color: #ffffff;">
             <div class="brand-icon" style="background:#1e40af;"><i class="fa-solid fa-briefcase"></i></div>
@@ -332,7 +300,6 @@
           </p>
         </div>
 
-        <!-- Cột 2: Dành Cho Ứng Viên -->
         <div>
           <h4 class="footer-col-title">Dành Cho Ứng Viên</h4>
           <ul class="footer-links">
@@ -344,7 +311,6 @@
           </ul>
         </div>
 
-        <!-- Cột 3: Dành Cho Doanh Nghiệp -->
         <div>
           <h4 class="footer-col-title">Dành Cho Doanh Nghiệp</h4>
           <ul class="footer-links">
@@ -356,7 +322,6 @@
           </ul>
         </div>
 
-        <!-- Cột 4: Đăng Ký Nhận Bản Tin Việc Làm -->
         <div>
           <h4 class="footer-col-title">Đăng Ký Nhận Tin Tuyển Dụng</h4>
           <p class="footer-newsletter-p">Nhận thông báo việc làm mới nhất phù hợp với chuyên ngành của bạn mỗi sáng Thứ Hai.</p>
@@ -367,7 +332,6 @@
         </div>
       </div>
 
-      <!-- Thanh bản quyền đáy trang & Liên kết quay lại Hub -->
       <div class="footer-bottom">
         <div>
           <p>© 2026 Nhóm 5 — Đồ án Lập trình Website (Web Programming). GVHD: ThS. Trần Thịnh Mạnh Đức.</p>
@@ -382,7 +346,6 @@
     </div>
   </footer>
 
-  <!-- Nạp tệp kịch bản JavaScript điều khiển -->
   <script src="./assets/js/api.js"></script>
   <script src="./assets/js/main.js"></script>
   <script src="./assets/js/jobs.js"></script>

@@ -1,8 +1,6 @@
-/* ==========================================================================
-   HOMEPAGE INTERACTIVE JAVASCRIPT (TRANG CHỦ JOB PORTAL)
-   Tác giả: Trần Hữu Thành (Lead & Technical Architect — Nhóm 5 UTH)
-   Mục đích: Bộ đếm số liệu, Tìm kiếm nhanh, Lọc tabs & Lưu việc làm
-   ========================================================================== */
+/**
+ * Homepage interactive logic — Trần Hữu Thành (Nhóm 5 UTH)
+ */
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -570,6 +568,31 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   loadHomeOverview();
+
+  // 4b. LUÂN PHIÊN CỤM TỪ NGÀNH NGHỀ TRÊN TIÊU ĐỀ HERO (KINETIC HERO ROTATOR)
+  const rotatorEl = document.getElementById('heroWordRotator');
+  if (rotatorEl) {
+    const words = Array.from(rotatorEl.querySelectorAll('.hero-rotator-word'));
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (words.length > 1 && !reduceMotion) {
+      let currentIdx = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        const prevWord = words[currentIdx];
+        currentIdx = (currentIdx + 1) % words.length;
+        const nextWord = words[currentIdx];
+
+        prevWord.classList.remove('is-active');
+        prevWord.classList.add('is-exit');
+        nextWord.classList.remove('is-exit');
+        nextWord.classList.add('is-active');
+
+        setTimeout(() => {
+          prevWord.classList.remove('is-exit');
+        }, 600);
+      }, 2800);
+    }
+  }
 
   // 5. ĐĂNG KÝ NHẬN BẢN TIN TUYỂN DỤNG (NEWSLETTER FORM)
   const newsletterForm = document.getElementById('newsletterForm');

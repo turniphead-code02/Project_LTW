@@ -1,11 +1,5 @@
-/* ==========================================================================
-   MODULE 4: EMPLOYER PORTAL & RECRUITMENT CONSOLE
-   Thành viên: ĐINH DUY DIỄN (MSSV: 051206000952)
-   Dùng chung cho: employer-dashboard.html, post-job.html, candidate-management.html
-   Phong cách: Plain/Neutral Dashboard — chỉ dùng biến từ variables.css
-   ========================================================================== */
+/* MODULE 4: EMPLOYER PORTAL & RECRUITMENT CONSOLE — Thành viên: ĐINH DUY DIỄN (MSSV: 051206000952) */
 
-/* 1. KHUNG QUẢN TRỊ: SIDEBAR TRÁI + VÙNG NỘI DUNG */
 .emp-body { display: block; background: var(--color-bg-page); }
 
 .emp-shell {
@@ -14,7 +8,7 @@
   min-height: 100vh;
 }
 
-/* 2. SIDEBAR MENU (luôn hiện trên desktop, Drawer trên mobile) */
+/* SIDEBAR MENU (luôn hiện trên desktop, Drawer trên mobile) */
 .emp-sidebar {
   background: var(--color-surface);
   border-right: 1px solid var(--color-border);
@@ -50,7 +44,7 @@
 
 .emp-sidebar-foot { margin-top: auto; }
 
-/* 3. TOPBAR */
+/* TOPBAR */
 .emp-main { min-width: 0; display: flex; flex-direction: column; }
 
 .emp-topbar {
@@ -81,7 +75,7 @@
   font-size: 1.1rem;
 }
 .emp-icon-btn:hover { background: var(--color-border-light); }
-/* Nút ☰ chỉ hiện trên màn hình nhỏ (Drawer) */
+
 .emp-icon-btn.emp-toggle { display: none; }
 .emp-notif-dot {
   position: absolute;
@@ -159,14 +153,12 @@
   display: block;
 }
 
-/* 4. NỘI DUNG TRANG */
 .emp-content { padding: var(--space-32) var(--space-24) var(--space-48); display: flex; flex-direction: column; gap: var(--space-24); }
 
 .emp-page-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); flex-wrap: wrap; }
 .emp-page-head h1 { font-size: var(--text-h2); }
 .emp-page-head p { color: var(--color-muted); font-size: var(--text-small); }
 
-/* 5. THẺ KPI */
 .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-16); }
 
 .kpi-card {
@@ -183,7 +175,6 @@
 .kpi-value { font-size: var(--text-h1); font-weight: 800; color: var(--color-dark); line-height: var(--leading-tight); margin: var(--space-4) 0; }
 .kpi-note { font-size: var(--text-xs); color: var(--color-muted); }
 
-/* 6. PANEL & BẢNG DỮ LIỆU */
 .emp-panel {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -217,7 +208,6 @@
 .cell-sub { font-size: var(--text-xs); color: var(--color-muted); }
 .row-actions { display: flex; gap: var(--space-8); flex-wrap: wrap; }
 
-/* Nhãn trạng thái */
 .status { display: inline-flex; padding: 4px 10px; border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: 600; white-space: nowrap; }
 .status-new { background: var(--color-primary-soft); color: var(--color-primary); }
 .status-interview { background: var(--color-warning-soft); color: var(--color-warning-dark); }
@@ -230,10 +220,9 @@
 
 .emp-empty { padding: var(--space-32); text-align: center; color: var(--color-muted); font-size: var(--text-small); }
 
-/* 7. LỚP PHỦ MOBILE */
 .emp-backdrop { display: none; }
 
-/* 8. RESPONSIVE */
+/* RESPONSIVE */
 @media (max-width: 1100px) {
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -255,7 +244,6 @@
   .emp-backdrop.is-visible { display: block; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 1999; }
 }
 
-/* Bảng tự đổi thành thẻ card trên điện thoại */
 @media (max-width: 640px) {
   .emp-content { padding: var(--space-16); }
   .emp-topbar { padding: 0 var(--space-16); }
@@ -273,9 +261,7 @@
   .emp-shell, .emp-sidebar { transition: none; }
 }
 
-/* ==========================================================================
-   9. BIỂU MẪU (post-job.html)
-   ========================================================================== */
+/* BIỂU MẪU (post-job.html) */
 .emp-form { display: flex; flex-direction: column; gap: var(--space-24); max-width: 880px; }
 .emp-form-body { padding: var(--space-24); display: flex; flex-direction: column; gap: var(--space-20); }
 .emp-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); }
@@ -302,7 +288,6 @@ textarea.emp-input { min-height: 96px; resize: vertical; line-height: var(--lead
 .emp-check { display: flex; align-items: center; gap: var(--space-8); font-size: var(--text-small); color: var(--color-body); cursor: pointer; min-height: 32px; }
 .emp-check input { width: 18px; height: 18px; accent-color: var(--color-primary); }
 
-/* Trình soạn thảo mô tả */
 .editor { border: 1.5px solid var(--color-border); border-radius: var(--radius-input); background: var(--color-surface); overflow: hidden; }
 .editor:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.12); }
 .editor.is-invalid { border-color: var(--color-danger); }
@@ -314,9 +299,7 @@ textarea.emp-input { min-height: 96px; resize: vertical; line-height: var(--lead
 .editor-area ul { list-style: disc; padding-left: var(--space-24); }
 .emp-form-actions { display: flex; justify-content: flex-end; gap: var(--space-12); flex-wrap: wrap; }
 
-/* ==========================================================================
-   10. QUẢN LÝ ỨNG VIÊN (candidate-management.html)
-   ========================================================================== */
+/* QUẢN LÝ ỨNG VIÊN (candidate-management.html) */
 .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); flex-wrap: wrap; padding: var(--space-16) var(--space-20); border-bottom: 1px solid var(--color-border); }
 .filter-tabs { display: flex; gap: var(--space-8); flex-wrap: wrap; }
 .filter-tab { padding: 8px 14px; min-height: 40px; border: 1px solid var(--color-border); border-radius: var(--radius-pill); font-size: var(--text-small); font-weight: 600; color: var(--color-body); background: var(--color-surface); }
@@ -324,7 +307,6 @@ textarea.emp-input { min-height: 96px; resize: vertical; line-height: var(--lead
 .filter-tab.is-active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-surface); }
 .filter-search { max-width: 260px; }
 
-/* Modal xem nhanh CV */
 .emp-modal { position: fixed; inset: 0; z-index: 2500; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: var(--space-16); }
 .emp-modal.is-open { display: flex; }
 .emp-modal-dialog { background: var(--color-surface); border-radius: var(--radius-modal); width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-modal); }
@@ -342,9 +324,7 @@ textarea.emp-input { min-height: 96px; resize: vertical; line-height: var(--lead
   .emp-form-body { padding: var(--space-16); }
 }
 
-/* ==========================================================================
-   11. DANH SÁCH THÔNG BÁO (CHUÔNG TRÊN TOPBAR)
-   ========================================================================== */
+/* DANH SÁCH THÔNG BÁO (CHUÔNG TRÊN TOPBAR) */
 .emp-notif-wrap { position: relative; }
 .notif-panel {
   position: absolute;
@@ -381,9 +361,7 @@ textarea.emp-input { min-height: 96px; resize: vertical; line-height: var(--lead
   .notif-panel { position: fixed; top: var(--header-height); left: var(--space-8); right: var(--space-8); width: auto; max-width: none; }
 }
 
-/* ==========================================================================
-   12. NÂNG CẤP CRUD TIN ĐĂNG, HỒ SƠ CÔNG TY & BỘ LỌC VỊ TRÍ
-   ========================================================================== */
+/* NÂNG CẤP CRUD TIN ĐĂNG, HỒ SƠ CÔNG TY & BỘ LỌC VỊ TRÍ */
 .emp-menu-btn { width: 100%; border: none; background: transparent; text-align: left; }
 .emp-logout-link { color: var(--color-danger-dark); }
 .emp-logout-link:hover { background: var(--color-danger-soft); color: var(--color-danger-dark); }

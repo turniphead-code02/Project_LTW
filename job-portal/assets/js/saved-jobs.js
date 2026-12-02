@@ -1,10 +1,8 @@
 /**
- * ==========================================================================
  * MODULE: DANH SÁCH VIỆC LÀM ĐÃ LƯU (SAVED JOBS & BOOKMARKS MANAGEMENT)
- * --------------------------------------------------------------------------
  * Học phần: Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức — Nhóm 5 UTH
  * Sinh viên phụ trách: Nguyễn Phú Quang (MSSV: 036206029474)
- * Thiết kế chuẩn mực: Wireframe Phân Hệ Ứng Viên & Đồng bộ hệ thống JobPortal
+ * Quản lý danh sách việc làm đã lưu & ứng tuyển nhanh — Nguyễn Phú Quang (MSSV: 036206029474)
  * 
  * PHẠM VI CHỨC NĂNG:
  *   1. Quản lý danh sách việc làm đã lưu (Đồng bộ MySQL qua /api/v1/candidate/saved-jobs)
@@ -15,7 +13,6 @@
  *   6. Thao tác Bỏ lưu từng công việc & Xóa toàn bộ danh sách kèm Modal xác nhận an toàn
  *   7. Cập nhật Badge số lượng thời gian thực trên thanh điều hướng Sidebar
  *   8. Cơ chế Graceful Fallback đảm bảo giao diện luôn mượt mà cả khi offline
- * ==========================================================================
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -76,14 +73,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // --------------------------------------------------------------------------
   // 2. KHO DỮ LIỆU VIỆC LÀM ĐÃ LƯU (NẠP TỪ API BACKEND)
-  // --------------------------------------------------------------------------
   let ALL_JOBS_DB = [];
 
-  // --------------------------------------------------------------------------
   // 3. KHỞI TẠO DANH SÁCH VIỆC LÀM ĐÃ LƯU
-  // --------------------------------------------------------------------------
   let bookmarkedIds = [];
   let appliedJobIds = new Set();
 
@@ -103,9 +96,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // --------------------------------------------------------------------------
   // 4. BIẾN TRẠNG THÁI BỘ LỌC & DOM ELEMENTS
-  // --------------------------------------------------------------------------
   let currentKeyword = '';
   let currentLocation = 'all';
   let currentWorkType = 'all';
@@ -131,9 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const btnConfirmClear = document.getElementById('btnConfirmClear');
   const btnCloseClearModal = document.getElementById('btnCloseClearModal');
 
-  // --------------------------------------------------------------------------
   // 5. CẬP NHẬT CÁC CHỈ SỐ KPI VÀ BADGE SIDEBAR
-  // --------------------------------------------------------------------------
   function updateKPIsAndBadges() {
     const savedJobs = ALL_JOBS_DB.filter(j => bookmarkedIds.map(String).includes(String(j.id)));
 
@@ -169,9 +158,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (pillUrgentCount) pillUrgentCount.textContent = expiringSoonCount;
   }
 
-  // --------------------------------------------------------------------------
   // 6. LỌC VÀ SẮP XẾP DANH SÁCH VIỆC LÀM ĐÃ LƯU
-  // --------------------------------------------------------------------------
   function getFilteredJobs() {
     let list = ALL_JOBS_DB.filter(job => bookmarkedIds.map(String).includes(String(job.id)));
 
@@ -228,9 +215,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return list;
   }
 
-  // --------------------------------------------------------------------------
   // 7. RENDER DANH SÁCH THẺ VIỆC LÀM
-  // --------------------------------------------------------------------------
   function renderSavedJobs() {
     updateKPIsAndBadges();
 
@@ -381,9 +366,7 @@ document.addEventListener('DOMContentLoaded', function () {
     attachRemoveButtons();
   }
 
-  // --------------------------------------------------------------------------
   // 8. BỎ LƯU TỪNG TIN QUA REST API
-  // --------------------------------------------------------------------------
   function attachRemoveButtons() {
     const removeBtns = document.querySelectorAll('.btn-remove-saved');
     removeBtns.forEach(btn => {
@@ -415,9 +398,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 9. XÓA TẤT CẢ VIỆC LÀM ĐÃ LƯU
-  // --------------------------------------------------------------------------
   if (btnClearAll) {
     btnClearAll.addEventListener('click', function () {
       if (bookmarkedIds.length === 0) {
@@ -487,9 +468,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 10. XỬ LÝ TÌM KIẾM & BỘ LỌC
-  // --------------------------------------------------------------------------
   function resetFilters() {
     currentKeyword = '';
     currentLocation = 'all';
@@ -550,9 +529,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // --------------------------------------------------------------------------
   // 11. ĐĂNG XUẤT
-  // --------------------------------------------------------------------------
   const logoutBtn = document.getElementById('logoutBtn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', function () {
@@ -574,9 +551,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 12. ĐỒNG BỘ DỮ LIỆU TỪ BACKEND MYSQL
-  // --------------------------------------------------------------------------
   async function syncSavedJobsFromBackend() {
     if (!hasAuth()) {
       renderSavedJobs();

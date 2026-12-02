@@ -15,9 +15,7 @@ const {
     ACCESS_SECRET
 } = require('../middlewares/auth.middleware');
 
-// ============================================================================
 // CẤU HÌNH EMAIL VÀ OTP
-// ============================================================================
 
 const OTP_EXPIRES_MINUTES = 5;
 const OTP_MAX_ATTEMPTS = 5;
@@ -32,9 +30,7 @@ const SMTP_FROM = process.env.SMTP_FROM || SMTP_USER;
 
 const OTP_HASH_SECRET = process.env.OTP_HASH_SECRET || ACCESS_SECRET;
 
-// ============================================================================
 // HÀM HỖ TRỢ
-// ============================================================================
 
 function createOtpHash(email, otp) {
     return crypto
@@ -133,9 +129,7 @@ function slugifyCategory(text) {
         .slice(0, 100);
 }
 
-// ============================================================================
 // 1. ĐĂNG KÝ TÀI KHOẢN
-// ============================================================================
 
 router.post('/auth/register', async (req, res) => {
     let conn;
@@ -276,9 +270,7 @@ router.post('/auth/register', async (req, res) => {
     }
 });
 
-// ============================================================================
 // 2. ĐĂNG NHẬP
-// ============================================================================
 
 router.post('/auth/login', async (req, res) => {
     try {
@@ -388,10 +380,8 @@ router.post('/auth/login', async (req, res) => {
     }
 });
 
-// ============================================================================
 // 3. QUÊN MẬT KHẨU - GỬI OTP VỀ EMAIL
 // POST /api/v1/auth/forgot-password
-// ============================================================================
 
 router.post('/auth/forgot-password', async (req, res) => {
     try {
@@ -517,11 +507,9 @@ router.post('/auth/forgot-password', async (req, res) => {
     }
 });
 
-// ============================================================================
 // 4. ĐẶT LẠI MẬT KHẨU
 // Có kiểm tra mật khẩu mới không được trùng mật khẩu hiện tại
 // POST /api/v1/auth/reset-password
-// ============================================================================
 
 router.post('/auth/reset-password', async (req, res) => {
     let conn;
@@ -755,9 +743,7 @@ router.post('/auth/reset-password', async (req, res) => {
     }
 });
 
-// ============================================================================
 // 5. LẤY THÔNG TIN NGƯỜI DÙNG HIỆN TẠI
-// ============================================================================
 
 router.get('/auth/me', requireAuth, async (req, res) => {
     return sendSuccess(res, {
@@ -766,9 +752,7 @@ router.get('/auth/me', requireAuth, async (req, res) => {
     });
 });
 
-// ============================================================================
 // 6. ADMIN - TỔNG QUAN HỆ THỐNG (ĐA VAI TRÒ & ĐẦY ĐỦ DỮ LIỆU KIỂM DUYỆT)
-// ============================================================================
 
 router.get(
     '/admin/overview',
@@ -886,9 +870,7 @@ router.get(
     }
 );
 
-// ============================================================================
 // 7. ADMIN - DUYỆT / TỪ CHỐI / ĐÓNG TIN & XÓA TIN TUYỂN DỤNG CŨ
-// ============================================================================
 
 router.patch(
     '/admin/jobs/:id/status',
@@ -1040,9 +1022,7 @@ router.post(
     }
 );
 
-// ============================================================================
 // 8. ADMIN - KHÓA / MỞ KHÓA TÀI KHOẢN (CHẶN TỰ KHÓA HOẶC KHÓA ADMIN)
-// ============================================================================
 
 router.patch(
     '/admin/users/:id/status',
@@ -1119,9 +1099,7 @@ router.patch(
     }
 );
 
-// ============================================================================
 // 9. ADMIN - QUẢN LÝ DANH MỤC NGÀNH NGHỀ
-// ============================================================================
 
 router.post(
     '/admin/categories',
@@ -1215,9 +1193,7 @@ router.delete(
     }
 );
 
-// ============================================================================
 // 10. ADMIN - LƯU CẤU HÌNH HỆ THỐNG VÀO CSDL
-// ============================================================================
 
 router.put(
     '/admin/settings',

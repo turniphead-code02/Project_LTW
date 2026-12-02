@@ -1,11 +1,9 @@
 /**
- * ==========================================================================
  * MODULE 3: BẢNG ĐIỀU KHIỂN & HỒ SƠ ỨNG VIÊN (CANDIDATE DASHBOARD SCRIPT)
- * --------------------------------------------------------------------------
  * Thành viên đảm nhiệm: NGUYỄN PHÚ QUANG
  * Mã số sinh viên (MSSV): 036206029474
  * Nhóm 5 — Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức — UTH
- * Thiết kế chuẩn: Wireframe Mục 5.4 Phân Hệ Ứng Viên (QTTK.html)
+ * Quản lý hồ sơ cá nhân, kho CV PDF và đơn ứng tuyển — Nguyễn Phú Quang (MSSV: 036206029474)
  * 
  * TÍNH NĂNG CHÍNH:
  *   1. Quản lý thông tin cá nhân (Đồng bộ MySQL qua /api/v1/candidate/profile)
@@ -17,7 +15,6 @@
  *   7. Theo dõi vòng đời đơn ứng tuyển với Stepper 4 bước (/candidate/applications)
  *   8. Xem & quản lý việc làm đã lưu (/candidate/saved-jobs)
  *   9. Cơ chế Graceful Fallback: Ưu tiên API Backend, tự động fallback LocalStorage nếu offline
- * ==========================================================================
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -25,9 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const API = window.JobPortalAPI;
 
-  // --------------------------------------------------------------------------
   // 1. STORAGE KEYS & CẤU HÌNH DỮ LIỆU
-  // --------------------------------------------------------------------------
   const STORAGE_KEYS = {
     SESSION: 'jobportal_session'
   };
@@ -81,9 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // --------------------------------------------------------------------------
   // 2. KHỞI TẠO DỮ LIỆU TỪ SESSION & SERVER DB (KHÔNG LƯU DATA Ở LOCALSTORAGE)
-  // --------------------------------------------------------------------------
   const session = getStorage(STORAGE_KEYS.SESSION, null);
   const initialName = (session && (session.fullName || session.name)) || 'Ứng viên';
   const initialEmail = (session && session.email) || '';
@@ -126,9 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // --------------------------------------------------------------------------
   // 3. ĐỒNG BỘ HIỂN THỊ PROFILE & HEADER
-  // --------------------------------------------------------------------------
   function renderProfileHeader() {
     const headerUserName = document.getElementById('headerUserName');
     const sidebarUserName = document.getElementById('sidebarUserName');
@@ -154,9 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (locationSelect && profile.location) locationSelect.value = profile.location;
   }
 
-  // --------------------------------------------------------------------------
   // 4. TÍNH TOÁN ĐỘ HOÀN THIỆN HỒ SƠ
-  // --------------------------------------------------------------------------
   function updateProfileCompletion() {
     let score = 0;
 
@@ -184,9 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (progressTrack) progressTrack.setAttribute('aria-valuenow', score);
   }
 
-  // --------------------------------------------------------------------------
   // 5. CHỈNH SỬA & LƯU THÔNG TIN CÁ NHÂN (PROFILE)
-  // --------------------------------------------------------------------------
   const editProfileBtn = document.getElementById('editProfileBtn');
   const profileForm = document.getElementById('profileForm');
   const profileActions = document.getElementById('profileActions');
@@ -263,9 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 6. XỬ LÝ HỌC VẤN (EDUCATION)
-  // --------------------------------------------------------------------------
   const educationList = document.getElementById('educationList');
   const addEducationBtn = document.getElementById('addEducationBtn');
   const educationForm = document.getElementById('educationForm');
@@ -356,9 +341,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 7. XỬ LÝ KỸ NĂNG (SKILLS)
-  // --------------------------------------------------------------------------
   const skillsList = document.getElementById('skillsList');
   const skillForm = document.getElementById('skillForm');
   const skillInput = document.getElementById('skillInput');
@@ -442,9 +425,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 8. XỬ LÝ KHO CV & UPLOAD TỆP PDF QUA REST API
-  // --------------------------------------------------------------------------
   const resumeList = document.getElementById('resumeList');
   const uploadResumeBtn = document.getElementById('uploadResumeBtn');
   const resumeFileInput = document.getElementById('resumeFile');
@@ -685,9 +666,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (resumeFileInput) resumeFileInput.value = '';
   }
 
-  // --------------------------------------------------------------------------
   // 9. LIÊN KẾT CÁ NHÂN (PORTFOLIO & GITHUB)
-  // --------------------------------------------------------------------------
   const portfolioUrlInput = document.getElementById('portfolioUrl');
   const githubUrlInput = document.getElementById('githubUrl');
   const openPortfolio = document.getElementById('openPortfolio');
@@ -733,9 +712,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 10. TABS ĐIỀU HƯỚNG TRONG CANDIDATE DASHBOARD
-  // --------------------------------------------------------------------------
   const sidebarLinks = document.querySelectorAll('.sidebar-link[data-tab]');
   const tabPanels = document.querySelectorAll('.tab-content-panel');
 
@@ -786,9 +763,7 @@ document.addEventListener('DOMContentLoaded', function () {
     else switchTab('tab-profile');
   }
 
-  // --------------------------------------------------------------------------
-  // 11. TIẾN TRÌNH 4 BƯỚC TUYỂN DỤNG & STEPPER TIMELINE (MỤC 5.4 QTTK)
-  // --------------------------------------------------------------------------
+  // Tiến trình 4 bước tuyển dụng & Stepper Timeline
   const stepConfig = {
     pending: { stepIndex: 1, text: 'Đã nộp đơn', badgeColor: '#1e40af', badgeBg: '#eff6ff' },
     viewed: { stepIndex: 2, text: 'Doanh nghiệp đã xem', badgeColor: '#0369a1', badgeBg: '#e0f2fe' },
@@ -984,9 +959,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 12. VIỆC LÀM ĐÃ LƯU (SAVED JOBS)
-  // --------------------------------------------------------------------------
   let savedJobsData = [];
 
   async function loadAndRenderSavedJobs() {
@@ -1100,9 +1073,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 13. ĐĂNG XUẤT
-  // --------------------------------------------------------------------------
   const logoutBtn = document.getElementById('logoutBtn');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', function () {
@@ -1135,9 +1106,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 14. KHỞI TẠO & ĐỒNG BỘ VỚI BACKEND API
-  // --------------------------------------------------------------------------
   renderProfileHeader();
   renderEducations();
   renderSkills();

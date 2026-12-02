@@ -1,10 +1,8 @@
 /**
- * ============================================================================
  * MODULE 1: TÌM KIẾM, LỌC ĐA TIÊU CHÍ & DANH SÁCH VIỆC LÀM
  * Thành viên phụ trách: NGUYỄN LÊ GIA HÂN (MSSV: 083306010188)
  * File: backend/src/routes/jobs.routes.js
  * Database: MySQL 8+ | Tables: jobs, companies, categories, locations, skills, job_skills
- * ============================================================================
  */
 
 const express = require('express');

@@ -18,24 +18,11 @@
 </head>
 <body class="emp-body">
 
-  <!-- =========================================================================
-       THÔNG TIN PHÂN CÔNG ĐỒ ÁN (MODULE 4 - TASK ASSIGNMENT)
-       Thành viên đảm nhiệm: ĐINH DUY DIỄN
-       Mã số sinh viên (MSSV): 051206000952
-       Nhánh Git quản lý: dinh_dien
-       Đơn vị: Nhóm 5 — Khoa Công Nghệ Thông Tin — Trường ĐH GTVT TP.HCM (UTH)
-       Học phần: Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức
+  <!-- MODULE 4 — ĐINH DUY DIỄN (MSSV: 051206000952) — Nhóm 5 UTH -->
 
-       PHẠM VI ĐẢM NHIỆM:
-       - Tệp HTML: employer-dashboard.html
-       - Tệp CSS: assets/css/employer.css
-       - Tệp JS: assets/js/employer-table.js
-       ========================================================================= -->
-
-  <!-- >>> BẮT ĐẦU PHẠM VI CODE DO ĐINH DUY DIỄN (051206000952) ĐẢM NHIỆM >>> -->
   <div class="emp-shell" id="empShell">
 
-    <!-- ===================== SIDEBAR MENU TRÁI (CO GIÃN) ===================== -->
+    <!-- Sidebar navigation -->
     <aside class="emp-sidebar" id="empSidebar" aria-label="Menu quản trị tuyển dụng">
       <a href="./index.html" class="header-brand emp-brand" aria-label="Về trang chủ JobPortal">
         <div class="brand-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
@@ -70,10 +57,9 @@
       </div>
     </aside>
 
-    <!-- ===================== VÙNG NỘI DUNG CHÍNH ===================== -->
+    <!-- Main content -->
     <div class="emp-main">
 
-      <!-- Topbar: nút thu/mở menu, thông báo, tài khoản -->
       <header class="emp-topbar">
         <div class="emp-topbar-left">
           <button type="button" class="emp-icon-btn emp-toggle" id="btnToggleSidebar" aria-label="Mở menu điều hướng" aria-controls="empSidebar" aria-expanded="false">
@@ -92,7 +78,7 @@
                 <strong>Thông báo</strong>
                 <button type="button" class="notif-markall" id="btnMarkAllRead">Đánh dấu đã đọc tất cả</button>
               </div>
-              <div class="notif-list" id="notifList"><!-- Render bằng employer-table.js --></div>
+              <div class="notif-list" id="notifList"></div>
               <a href="./candidate-management.html" class="notif-foot">Xem tất cả hồ sơ ứng viên</a>
             </div>
           </div>
@@ -120,7 +106,7 @@
           </div>
         </div>
 
-        <!-- Thẻ KPI -->
+        <!-- KPI metrics -->
         <section class="kpi-grid" aria-label="Chỉ số tuyển dụng">
           <article class="kpi-card">
             <div class="kpi-label">Tin đang chạy</div>
@@ -144,7 +130,7 @@
           </article>
         </section>
 
-        <!-- Hồ sơ ứng viên mới nhận -->
+        <!-- Recent applicants -->
         <section class="emp-panel" aria-labelledby="headingRecent">
           <div class="emp-panel-head">
             <h2 id="headingRecent">Hồ sơ mới nhận</h2>
@@ -161,7 +147,7 @@
                   <th scope="col">Thao tác</th>
                 </tr>
               </thead>
-              <tbody id="recentTableBody"><!-- Render bằng employer-table.js --></tbody>
+              <tbody id="recentTableBody"></tbody>
             </table>
           </div>
           <div class="emp-empty" id="recentEmpty" hidden>
@@ -169,7 +155,7 @@
           </div>
         </section>
 
-        <!-- Tin tuyển dụng của doanh nghiệp -->
+        <!-- Company job listings -->
         <section class="emp-panel" aria-labelledby="headingJobs">
           <div class="emp-panel-head">
             <h2 id="headingJobs">Quản lý tin tuyển dụng</h2>
@@ -186,7 +172,7 @@
                   <th scope="col">Thao tác</th>
                 </tr>
               </thead>
-              <tbody id="jobsTableBody"><!-- Render bằng employer-table.js --></tbody>
+              <tbody id="jobsTableBody"></tbody>
             </table>
           </div>
         </section>
@@ -195,7 +181,7 @@
     </div>
   </div>
 
-  <!-- Modal 1: Cập nhật Hồ sơ Doanh nghiệp -->
+  <!-- <!-- Modal 1: Cập nhật Hồ sơ Doanh nghiệp -->
   <div class="emp-modal" id="companyModal" role="dialog" aria-modal="true" aria-labelledby="companyModalTitle">
     <div class="emp-modal-dialog emp-modal-lg">
       <div class="emp-modal-head">
@@ -248,7 +234,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: Xác nhận đóng / xóa tin -->
+  <!-- <!-- Modal 2: Xác nhận đóng / xóa tin -->
   <div class="emp-modal" id="empConfirmModal" role="dialog" aria-modal="true" aria-labelledby="empConfirmTitle">
     <div class="emp-modal-dialog" style="max-width: 440px;">
       <div class="emp-modal-head">
@@ -267,9 +253,7 @@
     </div>
   </div>
 
-  <!-- Lớp phủ mờ khi mở menu trên mobile -->
   <div class="emp-backdrop" id="empBackdrop" aria-hidden="true"></div>
-  <!-- <<< KẾT THÚC PHẠM VI CODE DO ĐINH DUY DIỄN (051206000952) ĐẢM NHIỆM <<< -->
 
   <script src="./assets/js/main.js"></script>
   <script src="./assets/js/employer-table.js"></script>

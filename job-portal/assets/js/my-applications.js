@@ -1,22 +1,19 @@
 /**
- * ==========================================================================
  * MODULE 3: THEO DÕI TIẾN ĐỘ ỨNG TUYỂN (MY APPLICATIONS & 4-STEP STEPPER)
- * --------------------------------------------------------------------------
  * Thành viên đảm nhiệm: NGUYỄN PHÚ QUANG
  * Mã số sinh viên (MSSV): 036206029474
  * Nhóm 5 — Lập trình Website — GVHD: ThS. Trần Thịnh Mạnh Đức — UTH
- * Căn cứ thiết kế: Wireframe Mục 5.4 Phân Hệ Ứng Viên trong QTTK.html
+ * Theo dõi tiến trình 4 bước của đơn ứng tuyển — Nguyễn Phú Quang (MSSV: 036206029474)
  * 
  * TÍNH NĂNG CHÍNH:
  *   1. Quản lý danh sách đơn ứng tuyển đã nộp (Đồng bộ MySQL qua /api/v1/candidate/applications)
- *   2. Thành phần 4-Step Recruitment Stepper chuẩn Wireframe 5.4:
+ *   2. Thành phần 4-Step Recruitment Stepper:
  *        1. Đã nộp đơn  ->  2. Doanh nghiệp đã xem  ->  3. Hẹn phỏng vấn  ->  4. Kết quả cuối cùng
  *   3. Bộ đếm KPI thống kê số lượng đơn theo từng giai đoạn
  *   4. Bộ lọc tìm kiếm theo từ khóa & Lọc theo trạng thái tiến trình
  *   5. Hộp thoại xem chi tiết lịch phỏng vấn & Thư giới thiệu (Cover Letter)
  *   6. Thao tác Rút đơn ứng tuyển an toàn (DELETE qua REST API)
  *   7. Cơ chế Graceful Fallback đảm bảo giao diện luôn mượt mà cả khi offline
- * ==========================================================================
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -70,14 +67,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // --------------------------------------------------------------------------
   // 1. DANH SÁCH ĐƠN ỨNG TUYỂN (NẠP TỪ API BACKEND)
-  // --------------------------------------------------------------------------
   let applications = [];
 
-  // --------------------------------------------------------------------------
   // 2. STATE BỘ LỌC & DOM ELEMENTS
-  // --------------------------------------------------------------------------
   let currentFilter = 'all';
   let searchKeyword = '';
 
@@ -91,9 +84,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const statOffer = document.getElementById('statOffer');
   const sidebarCountBadge = document.getElementById('sidebarAppCount');
 
-  // --------------------------------------------------------------------------
   // 3. CẬP NHẬT CHỈ SỐ KPI THỐNG KÊ
-  // --------------------------------------------------------------------------
   function updateKPIs() {
     const total = applications.length;
     const viewed = applications.filter(a => a.status === 'viewed').length;
@@ -121,9 +112,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 4. HIỂN THỊ DANH SÁCH ĐƠN ỨNG TUYỂN VỚI STEPPER 4 BƯỚC (WIREFRAME 5.4)
-  // --------------------------------------------------------------------------
   function renderApplications() {
     if (!applicationsContainer) return;
 
@@ -330,9 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
     attachCardEventListeners();
   }
 
-  // --------------------------------------------------------------------------
   // 5. GẮN SỰ KIỆN TƯƠNG TÁC
-  // --------------------------------------------------------------------------
   function attachCardEventListeners() {
     // 1. Mở xem tệp bản chụp CV qua header Authorization (không lộ token trên URL)
     applicationsContainer.querySelectorAll('.btn-download-snapshot').forEach(btn => {
@@ -420,9 +407,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 6. MODAL PHỎNG VẤN & THƯ GIỚI THIỆU
-  // --------------------------------------------------------------------------
   const modalBackdrop = document.getElementById('interviewModal');
   const modalJobTitle = document.getElementById('modalInterviewJobTitle');
   const modalCompany = document.getElementById('modalInterviewCompany');
@@ -500,9 +485,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // --------------------------------------------------------------------------
   // 7. SỰ KIỆN TÌM KIẾM & BỘ LỌC TABS
-  // --------------------------------------------------------------------------
   if (searchInput) {
     searchInput.addEventListener('input', function (e) {
       searchKeyword = e.target.value.trim();
@@ -519,9 +502,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // --------------------------------------------------------------------------
   // 8. ĐỒNG BỘ DỮ LIỆU TỪ BACKEND MYSQL
-  // --------------------------------------------------------------------------
   async function syncApplicationsFromBackend() {
     if (!hasAuth()) {
       updateKPIs();

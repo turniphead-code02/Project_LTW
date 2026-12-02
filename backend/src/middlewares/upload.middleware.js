@@ -1,8 +1,6 @@
 /**
- * ============================================================================
  * MIDDLEWARE KIỂM ĐỊNH TỆP CV PDF AN TOÀN (MỤC 5.1 ĐẶC TẢ KỸ THUẬT)
  * Kiểm tra định dạng .pdf, kích thước <= 5MB và Magic Bytes nhị phân "%PDF-"
- * ============================================================================
  */
 
 const path = require('path');

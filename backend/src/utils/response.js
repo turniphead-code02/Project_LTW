@@ -1,8 +1,6 @@
 /**
- * ============================================================================
  * TIỆN ÍCH ĐÓNG GÓI PHẢN HỒI CHUẨN JSON ENVELOPE (MỤC 4.1 ĐẶC TẢ KỸ THUẬT)
  * Thành viên phụ trách Core: TRẦN HỮU THÀNH (MSSV: 044206000003 - Nhóm trưởng)
- * ============================================================================
  */
 
 function sendSuccess(res, { code = 200, message = 'Thành công', data = null, meta = null }) {

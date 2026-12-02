@@ -1,97 +1,113 @@
-/* ==========================================================================
-   HOMEPAGE SPECIFIC STYLES (TRANG CHỦ CỔNG VIỆC LÀM)
-   Kiến trúc: Chuẩn hóa theo Wireframe Mục 5.1 file QTTK.html
-   ========================================================================== */
+/* HOMEPAGE SPECIFIC STYLES (TRANG CHỦ CỔNG VIỆC LÀM) */
 
-/* --------------------------------------------------------------------------
-   1. HERO SECTION (Z-PATTERN & THANH TÌM KIẾM ĐA NĂNG)
-   -------------------------------------------------------------------------- */
+/* HERO SECTION & AURORA MESH GRADIENT */
 .hero-section {
   position: relative;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.97) 100%),
-              url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-  color: var(--color-surface);
+  overflow: hidden;
+  background: radial-gradient(circle at 14% 20%, rgba(37, 99, 235, 0.34) 0%, transparent 45%),
+              radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.22) 0%, transparent 44%),
+              radial-gradient(circle at 60% 90%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+              linear-gradient(155deg, #0b1120 0%, #0f1b38 52%, #0d1629 100%);
+  color: #ffffff;
   padding: 0 0 64px;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
 
-/* Lưới tọa độ kỹ thuật tinh tế trên nền Hero */
+.hero-aurora {
+  position: absolute;
+  inset: -20% -10%;
+  background: radial-gradient(circle at 28% 36%, rgba(59, 130, 246, 0.24), transparent 42%),
+              radial-gradient(circle at 75% 65%, rgba(16, 185, 129, 0.18), transparent 44%);
+  filter: blur(50px);
+  pointer-events: none;
+  animation: auroraShift 14s ease-in-out infinite alternate;
+}
+
+@keyframes auroraShift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-2%, 2%, 0) scale(1.06); }
+}
+
 .hero-section::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 32px 32px, 128px 128px, 128px 128px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 90%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, transparent 90%);
   pointer-events: none;
-  opacity: 0.45;
 }
 
-/* Băng truyền tín hiệu tuyển dụng thời gian thực */
-.hero-signal-bar {
-  position: relative;
-  z-index: 3;
-  background: rgba(15, 23, 42, 0.82);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-  padding: 9px 0;
-  font-size: 0.78rem;
+.career-constellation-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
-.hero-signal-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.signal-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: var(--font-family-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  padding: 2px 10px;
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.signal-ticker-text {
-  font-family: var(--font-family-mono);
-  color: #e2e8f0;
-  white-space: nowrap;
+.hero-skyline-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 225px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
   overflow: hidden;
-  text-overflow: ellipsis;
-  flex: 1;
-  transition: opacity 0.25s ease;
 }
 
-.signal-shortcut-tip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #94a3b8;
-  font-size: 0.74rem;
-  white-space: nowrap;
-  flex-shrink: 0;
+.hero-skyline-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.signal-shortcut-tip kbd,
-.search-preview-esc kbd {
-  font-family: var(--font-family-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 4px;
-  padding: 1px 6px;
+.skyline-win {
+  fill: rgba(147, 197, 253, 0.55);
+  animation: windowTwinkle 4.8s ease-in-out infinite;
+}
+
+.skyline-win--emerald {
+  fill: rgba(52, 211, 153, 0.65);
+}
+
+.skyline-win--delay1 { animation-delay: 1.1s; }
+.skyline-win--delay2 { animation-delay: 2.3s; }
+.skyline-win--delay3 { animation-delay: 3.4s; }
+
+.skyline-beacon {
+  animation: beaconPulse 2.8s ease-in-out infinite;
+}
+
+.skyline-trail {
+  stroke-dasharray: 220 1400;
+  stroke-dashoffset: 1620;
+  animation: lightTrailFlow 10.5s linear infinite;
+}
+
+.skyline-trail--emerald {
+  stroke-dasharray: 180 1400;
+  animation-duration: 13s;
+  animation-delay: 2.5s;
+}
+
+@keyframes windowTwinkle {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes beaconPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes lightTrailFlow {
+  0% { stroke-dashoffset: 1620; }
+  100% { stroke-dashoffset: -240; }
 }
 
 .hero-content {
@@ -100,75 +116,165 @@
   padding-top: 52px;
 }
 
-/* Bố cục tiêu đề Hero căn giữa thoáng gọn */
 .hero-center-header {
-  max-width: 780px;
-  margin: 0 auto 36px;
+  max-width: 880px;
+  margin: 0 auto 38px;
   text-align: center;
 }
 
-.hero-eyebrow {
-  font-family: var(--font-family-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #93c5fd;
-  margin-bottom: var(--space-12);
+.hero-live-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(8px);
+  padding: 6px 15px;
+  border-radius: 999px;
+  margin-bottom: 22px;
 }
 
 .hero-title {
   font-family: var(--font-family-brand, var(--font-family-main));
-  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-size: clamp(1.85rem, 4.7vw, 3.6rem);
   font-weight: 800;
-  line-height: 1.15;
-  color: var(--color-surface);
-  margin-bottom: 16px;
-  letter-spacing: -0.03em;
+  line-height: 1.13;
+  color: #ffffff;
+  margin-bottom: 18px;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.hero-title span {
-  color: #34d399;
+.hero-title-line {
+  display: block;
+}
+
+.hero-rotator-wrap {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.hero-word-rotator {
+  display: inline-grid;
+  align-items: center;
+  vertical-align: bottom;
+  overflow: hidden;
+  padding: 2px 2px 4px;
+}
+
+.hero-rotator-word {
+  grid-area: 1 / 1;
+  display: inline-block;
+  text-align: left;
+  white-space: nowrap;
+  background: linear-gradient(95deg, #34d399 0%, #38bdf8 50%, #60a5fa 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transform: translateY(65%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.hero-rotator-word.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-rotator-word.is-exit {
+  opacity: 0;
+  transform: translateY(-65%);
+}
+
+.hero-accent-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 11px;
+  pointer-events: none;
+  opacity: 0.92;
 }
 
 .hero-subtitle {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   color: #cbd5e1;
-  line-height: 1.65;
-  max-width: 600px;
-  margin: 0 auto 24px;
+  line-height: 1.72;
+  max-width: 650px;
+  margin: 0 auto 26px;
 }
 
-.hero-trust-pills {
-  display: flex;
+.hero-trust-strip {
+  display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px 18px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.46);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px -12px rgba(2, 6, 23, 0.55);
 }
 
-.trust-pill {
+.trust-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 0.82rem;
   font-weight: 500;
   color: #e2e8f0;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(6px);
-  padding: 7px 14px;
-  border-radius: 999px;
 }
 
-.trust-pill i {
+.trust-item i {
   color: #34d399;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
 }
 
-/* Instant Command Search Palette Dropdown */
+.trust-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.45);
+}
+
+@media (max-width: 640px) {
+  .hero-rotator-word {
+    text-align: center;
+  }
+
+  .hero-trust-strip {
+    border-radius: 16px;
+    padding: 12px 16px;
+    gap: 8px 14px;
+  }
+
+  .trust-sep {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora,
+  .skyline-win,
+  .skyline-beacon,
+  .skyline-trail {
+    animation: none !important;
+  }
+  .hero-rotator-word {
+    transition: none !important;
+  }
+}
+
 .hero-search-wrapper {
   position: relative;
 }
@@ -205,9 +311,14 @@
 }
 
 .search-preview-esc kbd {
-  background: #ffffff;
+  font-family: var(--font-family-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--color-surface);
   color: var(--color-dark);
-  border-color: var(--color-border);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 1px 6px;
 }
 
 .search-preview-list {
@@ -261,16 +372,28 @@
   }
 }
 
-/* Thanh tìm kiếm việc làm đa trường (4 Fields Search Bar) */
 .hero-search-box {
   background: var(--color-surface);
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
   padding: 8px;
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.42);
   display: grid;
   grid-template-columns: 2fr 1.25fr 1.25fr auto;
   gap: 8px;
   align-items: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-search-box:focus-within {
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 20px 48px rgba(2, 6, 23, 0.5), 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+.featured-jobs-section {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .search-field {
@@ -331,7 +454,6 @@
   white-space: nowrap;
 }
 
-/* Từ khóa tìm kiếm phổ biến dưới thanh tìm kiếm */
 .hero-popular-tags {
   display: flex;
   align-items: center;
@@ -358,18 +480,14 @@
   color: var(--color-primary);
 }
 
-/* --------------------------------------------------------------------------
-   2. KHỐI THỐNG KÊ NHANH (QUICK STATS SECTION)
-   -------------------------------------------------------------------------- */
+/* KHỐI THỐNG KÊ NHANH (QUICK STATS SECTION) */
 .stats-section-wrap {
   margin-top: var(--space-32);
   position: relative;
   z-index: 10;
 }
 
-/* --------------------------------------------------------------------------
-   3. DANH MỤC NGHỀ NGHIỆP TRỌNG ĐIỂM (TOP 4 HOT + XEM THÊM)
-   -------------------------------------------------------------------------- */
+/* DANH MỤC NGHỀ NGHIỆP TRỌNG ĐIỂM (TOP 4 HOT + XEM THÊM) */
 .categories-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -389,9 +507,7 @@
   text-align: center;
 }
 
-/* --------------------------------------------------------------------------
-   4. LƯỚI VIỆC LÀM NỔI BẬT (3-COLUMN ENTERPRISE GRID)
-   -------------------------------------------------------------------------- */
+/* LƯỚI VIỆC LÀM NỔI BẬT (3-COLUMN ENTERPRISE GRID) */
 .jobs-filter-tabs {
   display: flex;
   align-items: center;
@@ -436,9 +552,7 @@
   text-align: center;
 }
 
-/* --------------------------------------------------------------------------
-   5. KHỐI GIÁ TRỊ DÀNH CHO SINH VIÊN (WHY JOBPORTAL)
-   -------------------------------------------------------------------------- */
+/* KHỐI GIÁ TRỊ DÀNH CHO SINH VIÊN (WHY JOBPORTAL) */
 .features-section {
   background-color: #f1f5f9;
   border-top: 1px solid var(--color-border);
@@ -489,9 +603,7 @@
   line-height: var(--leading-body);
 }
 
-/* --------------------------------------------------------------------------
-   6. DOANH NGHIỆP TUYỂN DỤNG HÀNG ĐẦU
-   -------------------------------------------------------------------------- */
+/* DOANH NGHIỆP TUYỂN DỤNG HÀNG ĐẦU */
 .employers-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -552,18 +664,21 @@
   font-weight: 600;
 }
 
-/* --------------------------------------------------------------------------
-   7. BANNER HÀNH ĐỘNG KÊU GỌI (CALL-TO-ACTION BANNER)
-   -------------------------------------------------------------------------- */
+/* BANNER HÀNH ĐỘNG KÊU GỌI (CALL-TO-ACTION BANNER) */
 .cta-banner {
-  background-color: var(--color-primary);
-  border-radius: var(--radius-card);
-  padding: 40px 44px;
-  color: var(--color-surface);
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 88% 20%, rgba(16, 185, 129, 0.28) 0%, transparent 45%),
+              radial-gradient(circle at 12% 85%, rgba(96, 165, 250, 0.25) 0%, transparent 45%),
+              linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f296b 100%);
+  border-radius: 20px;
+  padding: 44px 48px;
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-32);
+  box-shadow: 0 22px 44px -16px rgba(30, 58, 138, 0.45);
 }
 
 .cta-banner-text {
@@ -572,13 +687,13 @@
 
 .cta-banner-title {
   font-size: var(--text-h1);
-  color: var(--color-surface);
+  color: #ffffff;
   margin-bottom: var(--space-12);
 }
 
 .cta-banner-desc {
   font-size: 1.05rem;
-  color: #bfdbfe; /* Blue 200 */
+  color: #dbeafe;
   line-height: var(--leading-body);
 }
 
@@ -588,9 +703,7 @@
   flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   8. ĐÁP ỨNG THIẾT BỊ DI ĐỘNG (HOMEPAGE RESPONSIVE)
-   -------------------------------------------------------------------------- */
+/* ĐÁP ỨNG THIẾT BỊ DI ĐỘNG (HOMEPAGE RESPONSIVE) */
 @media (max-width: 1200px) {
   .categories-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -657,9 +770,7 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   9. ĐỘI NGŨ PHÁT TRIỂN NHÓM 5 (CLASSIC 6-COLUMN CIRCULAR PORTRAIT SHOWCASE)
-   -------------------------------------------------------------------------- */
+/* ĐỘI NGŨ PHÁT TRIỂN NHÓM 5 (CLASSIC 6-COLUMN CIRCULAR PORTRAIT SHOWCASE) */
 .team-section {
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
   border-top: 1px solid var(--color-border);
@@ -815,3 +926,58 @@
   }
 }
 
+/* DARK MODE OVERRIDES CHO TRANG CHỦ */
+html[data-theme="dark"] .search-preview-dropdown {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border);
+  color: var(--color-dark);
+}
+
+html[data-theme="dark"] .search-preview-header {
+  background: var(--color-surface);
+  border-bottom-color: var(--color-border);
+}
+
+html[data-theme="dark"] .search-preview-item {
+  border-bottom-color: var(--color-border);
+}
+
+html[data-theme="dark"] .search-preview-item:hover {
+  background: var(--color-primary-soft);
+}
+
+html[data-theme="dark"] .features-section {
+  background-color: #0e1628;
+}
+
+html[data-theme="dark"] .feature-box:hover {
+  border-color: var(--color-primary);
+}
+
+html[data-theme="dark"] .tab-btn:hover {
+  background: var(--color-surface-elevated);
+}
+
+html[data-theme="dark"] .tab-btn.active {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .employer-logo-img {
+  background-color: #ffffff;
+}
+
+html[data-theme="dark"] .team-section {
+  background: linear-gradient(180deg, #0b1120 0%, #0e1628 100%);
+}
+
+html[data-theme="dark"] .team-member-role {
+  background-color: var(--color-primary-soft);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .team-member-cta {
+  border-top-color: var(--color-border);
+}

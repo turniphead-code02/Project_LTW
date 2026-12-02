@@ -1,9 +1,7 @@
 /**
- * ==========================================================================
  * MODULE 2: CHI TIẾT VIỆC LÀM & MODAL ỨNG TUYỂN (API REAL — ZERO MOCK DB)
  * Thành viên đảm nhiệm: HỒ TRÚC GIA HÂN (MSSV: 056306004131)
  * API: GET /api/v1/job-detail/:id | POST /api/v1/job-detail/:id/apply
- * ==========================================================================
  */
 
 document.addEventListener('DOMContentLoaded', async function () {
@@ -123,9 +121,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     `;
   }
 
-  // --------------------------------------------------------------------------
   // 1. TẢI DỮ LIỆU THẬT TỪ BACKEND (/api/v1/job-detail/:id)
-  // --------------------------------------------------------------------------
   async function loadJobFromApi() {
     if (!API) {
       renderLoadError('API Client chưa sẵn sàng.');
@@ -144,9 +140,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
   }
 
-  // --------------------------------------------------------------------------
   // 2. HYDRATE GIAO DIỆN CHI TIẾT VIỆC LÀM
-  // --------------------------------------------------------------------------
   function hydrateJobDetails(data) {
     const salaryText = formatSalary(data.salary_min, data.salary_max, data.currency);
     const workTypeText = formatWorkType(data.employment_type);
@@ -326,9 +320,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     }).join('');
   }
 
-  // --------------------------------------------------------------------------
   // 3. TRẠNG THÁI ĐÃ ỨNG TUYỂN & ĐÃ LƯU TỪ BACKEND
-  // --------------------------------------------------------------------------
   async function syncCandidateStates() {
     if (!hasAuth() || getSessionRole() !== 'candidate') return;
     try {
@@ -395,9 +387,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
   }
 
-  // --------------------------------------------------------------------------
   // 4. MODAL NỘP ĐƠN THẬT LÊN API (POST /api/v1/job-detail/:id/apply)
-  // --------------------------------------------------------------------------
   const applyModal = document.getElementById('applyModal');
   const btnCloseModal = document.getElementById('btnCloseModal');
   const btnCancelModal = document.getElementById('btnCancelModal');
@@ -669,9 +659,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
   }
 
-  // --------------------------------------------------------------------------
   // 5. KHỞI CHẠY
-  // --------------------------------------------------------------------------
   job = await loadJobFromApi();
   if (!job) return;
 

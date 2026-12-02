@@ -1,9 +1,7 @@
 /**
- * ============================================================================
  * KẾT NỐI CƠ SỞ DỮ LIỆU MYSQL POOL (CONNECTION POOL)
  * Thành viên phụ trách Core: TRẦN HỮU THÀNH (MSSV: 044206000003 - Nhóm trưởng)
  * Căn cứ CSDL: database/schema.sql (10 bảng chuẩn 3NF - InnoDB utf8mb4)
- * ============================================================================
  */
 
 const mysql = require('mysql2/promise');

@@ -1,12 +1,10 @@
 /**
- * ============================================================================
  * MIDDLEWARE BẢO MẬT TỆP CV RIÊNG TƯ (MỤC 2.2 & 5.1 ĐẶC TẢ KỸ THUẬT)
  * Ngăn chặn truy cập công khai không xác thực vào thư mục /uploads/cv/
  * Kiểm soát quyền truy cập chi tiết theo vai trò (RBAC):
  *   - Admin: Toàn quyền truy cập mọi tệp CV
  *   - Candidate: Chỉ xem được CV trong kho của mình hoặc bản chụp đơn ứng tuyển của chính mình
  *   - Employer: Chỉ xem được CV thuộc các đơn ứng tuyển nộp vào vị trí việc làm của công ty mình
- * ============================================================================
  */
 
 const path = require('path');

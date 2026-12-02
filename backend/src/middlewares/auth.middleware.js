@@ -1,9 +1,7 @@
 /**
- * ============================================================================
  * MIDDLEWARE XÁC THỰC JWT & PHÂN QUYỀN ĐA VAI TRÒ (RBAC)
  * Thành viên phụ trách Core: TRẦN HỮU THÀNH (MSSV: 044206000003) & LÊ HOÀNG THIÊN HƯƠNG (042303000056)
  * Hỗ trợ 3 vai trò trong bảng `users`: 'candidate', 'employer', 'admin'
- * ============================================================================
  */
 
 const jwt = require('jsonwebtoken');

@@ -1,10 +1,7 @@
-/* ==========================================================================
-   MODULE 4: EMPLOYER PORTAL & RECRUITMENT CONSOLE — JAVASCRIPT TỔNG HỢP
-   Thành viên: ĐINH DUY DIỄN (MSSV: 051206000952)
-   Phụ thuộc: main.js (window.showToast)
-   ========================================================================== */
+/**
+ * Module 4: Employer Portal & Recruitment Console — Đinh Duy Diễn (MSSV: 051206000952)
+ */
 
-/* ---------- PHẦN 0: GỌI API & TIỆN ÍCH DÙNG CHUNG ---------- */
 var EmployerAPI = (function () {
   var isLocalHost = window.location && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
   var BASE = window.API_BASE
@@ -197,8 +194,7 @@ var EmployerAPI = (function () {
   };
 })();
 
-
-/* ---------- PHẦN A: HEADER CHUNG, THÔNG BÁO THẬT & DASHBOARD ---------- */
+/* Header chung, thông báo & Dashboard */
 document.addEventListener('DOMContentLoaded', function () {
   var $ = function (id) { return document.getElementById(id); };
   var esc = EmployerAPI.esc;
@@ -613,8 +609,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-
-/* ---------- PHẦN B: ĐĂNG TIN & CHỈNH SỬA TIN (post-job.html) ---------- */
+/* Đăng tin & chỉnh sửa tin (post-job.html) */
 document.addEventListener('DOMContentLoaded', function () {
   var form = document.getElementById('postJobForm');
   if (!form) return;
@@ -811,8 +806,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-
-/* ---------- PHẦN C: QUẢN LÝ ỨNG VIÊN (candidate-management.html) ---------- */
+/* Quản lý ứng viên (candidate-management.html) */
 document.addEventListener('DOMContentLoaded', function () {
   var tbody = document.getElementById('candTableBody');
   if (!tbody) return;

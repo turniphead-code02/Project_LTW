@@ -1,10 +1,8 @@
 /**
- * ============================================================================
  * BỔ SUNG DỮ LIỆU ĐA NGÀNH NGHỀ CHUẨN THỊ TRƯỜNG VIỆT NAM (IDEMPOTENT SEEDER)
  * Phủ đủ 16 nhóm ngành nghề & cập nhật logo ảnh thật cho 16 doanh nghiệp.
  * Chạy thủ công: npm run seed-industries
  * Tự động chạy an toàn khi Server khởi động (không ghi đè dữ liệu người dùng).
- * ============================================================================
  */
 
 const mysql = require('mysql2/promise');
