@@ -579,6 +579,9 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     } catch (err) {
       console.warn('[MY APPLICATIONS] Đồng bộ API:', err.message);
+      if (err && err.code !== 401 && typeof window.showToast === 'function') {
+        window.showToast(err.message || 'Không thể tải danh sách đơn ứng tuyển từ máy chủ.', 'error');
+      }
     }
 
     updateKPIs();

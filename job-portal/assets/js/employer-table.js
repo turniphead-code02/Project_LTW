@@ -82,7 +82,8 @@ var EmployerAPI = (function () {
     viewed:    { text: 'Đã xem',        cls: 'status-viewed' },
     interview: { text: 'Hẹn phỏng vấn', cls: 'status-interview' },
     approved:  { text: 'Đã duyệt',      cls: 'status-approved' },
-    rejected:  { text: 'Từ chối',       cls: 'status-rejected' }
+    rejected:  { text: 'Từ chối',       cls: 'status-rejected' },
+    withdrawn: { text: 'Đã rút đơn',    cls: 'status-rejected' }
   };
   var API_STATUS = { viewed: 'viewed', interview: 'interview', approved: 'accepted', rejected: 'rejected' };
 
@@ -92,6 +93,7 @@ var EmployerAPI = (function () {
     if (s === 'interview' || s === 'interview_scheduled') return 'interview';
     if (s === 'accepted' || s === 'approved') return 'approved';
     if (s === 'rejected') return 'rejected';
+    if (s === 'withdrawn') return 'withdrawn';
     return 'new';
   }
 

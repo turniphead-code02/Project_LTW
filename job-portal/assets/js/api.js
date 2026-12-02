@@ -78,7 +78,18 @@
       credentials: 'include'
     });
 
-    var payload = await response.json();
+    var payload = await response.json().catch(function () { return {}; });
+    if (response.status === 401 && token && endpoint.indexOf('/auth/') !== 0) {
+      clearAuthSession();
+      if (typeof window !== 'undefined') {
+        if (typeof window.showToast === 'function') {
+          window.showToast('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.', 'warning');
+        }
+        setTimeout(function () {
+          window.location.href = './auth.html?mode=login';
+        }, 450);
+      }
+    }
     if (!response.ok || payload.success === false) {
       var err = new Error(payload.message || 'Lỗi kết nối máy chủ API');
       err.code = payload.code || response.status;

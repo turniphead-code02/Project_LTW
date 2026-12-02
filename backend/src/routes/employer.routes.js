@@ -162,7 +162,7 @@ router.get('/dashboard', async (req, res) => {
          (SELECT COUNT(*) FROM jobs WHERE company_id = ? AND status = 'approved' AND deadline >= CURDATE()) AS active_jobs,
          (SELECT COUNT(*) FROM jobs WHERE company_id = ? AND status = 'pending') AS pending_jobs,
          (SELECT COUNT(*) FROM applications a INNER JOIN jobs j ON a.job_id = j.job_id
-            WHERE j.company_id = ?) AS total_applications,
+            WHERE j.company_id = ? AND a.status <> 'withdrawn') AS total_applications,
          (SELECT COUNT(*) FROM applications a INNER JOIN jobs j ON a.job_id = j.job_id
             WHERE j.company_id = ? AND a.status = 'interview') AS interviews`,
       [companyId, companyId, companyId, companyId]
@@ -172,7 +172,7 @@ router.get('/dashboard', async (req, res) => {
       `SELECT j.job_id, j.title, j.slug, j.status, j.reject_reason, j.salary_min, j.salary_max,
               j.employment_type, j.experience_level, DATE_FORMAT(j.deadline, '%Y-%m-%d') AS deadline,
               l.location_name, cat.category_name,
-              (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.job_id) AS application_count
+              (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.job_id AND a.status <> 'withdrawn') AS application_count
        FROM jobs j
        INNER JOIN locations l ON j.location_id = l.location_id
        LEFT JOIN categories cat ON j.category_id = cat.category_id
@@ -190,7 +190,7 @@ router.get('/dashboard', async (req, res) => {
        FROM applications a
        INNER JOIN jobs j ON a.job_id = j.job_id
        INNER JOIN users u ON a.user_id = u.user_id
-       WHERE j.company_id = ?
+       WHERE j.company_id = ? AND a.status <> 'withdrawn'
        ORDER BY a.applied_at DESC
        LIMIT 200`,
       [companyId]
@@ -484,6 +484,9 @@ router.patch('/applications/:id/status', async (req, res) => {
       return sendError(res, { code: 404, message: 'Không tìm thấy hồ sơ ứng tuyển.' });
     }
     const current = rows[0];
+    if (current.status === 'withdrawn') {
+      return sendError(res, { code: 400, message: 'Ứng viên đã rút đơn ứng tuyển này, không thể cập nhật trạng thái.' });
+    }
 
     // Không cho "lùi" từ bước sau (phỏng vấn / duyệt / từ chối) về "đã xem"
     if (status === 'viewed' && LATER_THAN_VIEWED.includes(current.status)) {

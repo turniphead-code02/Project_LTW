@@ -803,6 +803,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (err) {
         console.warn('[API] Lỗi tải danh sách đơn ứng tuyển:', err.message);
+        if (err && err.code !== 401) {
+          notify(err.message || 'Không thể tải danh sách đơn ứng tuyển từ máy chủ.', 'error');
+        }
       }
     }
 
@@ -1164,6 +1167,9 @@ document.addEventListener('DOMContentLoaded', function () {
       updateProfileCompletion();
     } catch (err) {
       console.warn('[CANDIDATE] Đồng bộ Backend API:', err.message);
+      if (err && err.code !== 401) {
+        notify(err.message || 'Không thể tải dữ liệu hồ sơ từ máy chủ.', 'error');
+      }
     }
   }
 

@@ -562,7 +562,7 @@ router.get('/applications', async (req, res) => {
        FROM applications a
        INNER JOIN jobs j ON a.job_id = j.job_id
        INNER JOIN companies c ON j.company_id = c.company_id
-       INNER JOIN locations l ON j.location_id = l.location_id
+       LEFT JOIN locations l ON j.location_id = l.location_id
        WHERE a.user_id = ? ${statusFilter}
        ORDER BY a.applied_at DESC`,
       params
