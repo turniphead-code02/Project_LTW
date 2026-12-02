@@ -51,5 +51,5 @@ npm run dev
 
 ## 4. Tài Khoản Mẫu Kiểm Thử (Mật khẩu chung: `123456`)
 - **Admin:** `admin@jobportal.vn`
-- **Nhà tuyển dụng (VNG HR):** `hr@vng.com.vn`
-- **Ứng viên (Sinh viên UTH):** `thanh.tran@student.ut.edu.vn` hoặc `quang.nguyen@student.ut.edu.vn`
+- **Nhà tuyển dụng:** `hr@vng.com.vn`
+- **Ứng viên:** `thanh.tran@student.ut.edu.vn` hoặc `quang.nguyen@student.ut.edu.vn`
